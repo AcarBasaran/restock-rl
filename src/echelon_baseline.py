@@ -28,11 +28,17 @@ anything on the test years here.
 Usage:
     python -m src.echelon_baseline grid-search --workers 4
     python -m src.echelon_baseline compare --v2-run-dirs DIR [DIR ...]
+    python -m src.echelon_baseline fine-check --workers 4
+
+``fine-check`` is a supplementary check, not part of the D12 procedure: it
+re-searches both rules (settled and echelon) with step 1 around their grid
+optimum, to see how much the coarse grid steps cost each of them (Q28).
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
 import itertools
 import json
 from datetime import datetime
@@ -89,6 +95,7 @@ def load_echelon_config(path: Path = ECHELON_CONFIG) -> dict[str, Any]:
     config["grid_search"] = extra["grid_search"]
     config["echelon"] = extra["echelon"]
     config["widen_steps"] = int(extra["widen_steps"])
+    config["fine_check"] = extra["fine_check"]
     return config
 
 
@@ -103,9 +110,13 @@ def tuning_seeds(config: dict[str, Any]) -> list[int]:
 
 
 # ---------------------------------------------------------------- grid search
-def _evaluate_echelon(targets: tuple[int, int, int]) -> dict[str, Any]:
+POLICIES = {"settled": OrderUpToPolicy, "echelon": EchelonOrderUpToPolicy}
+
+
+def _evaluate_candidate(targets: tuple[int, int, int]) -> dict[str, Any]:
     config, seeds = baseline._worker["config"], baseline._worker["seeds"]
-    summary = evaluate(EchelonOrderUpToPolicy(*targets, config=config), seeds, config)["summary"]
+    policy = POLICIES[config.get("policy_kind", "echelon")](*targets, config=config)
+    summary = evaluate(policy, seeds, config)["summary"]
     return {"depot_target": targets[0], "store_a_target": targets[1], "store_b_target": targets[2], **summary}
 
 
@@ -114,7 +125,7 @@ def _run(candidates: list[tuple[int, int, int]], config: dict[str, Any], seeds: 
     if not candidates:
         return []
     with Pool(workers, initializer=baseline._init_worker, initargs=(config, seeds, niceness)) as pool:
-        return list(pool.imap_unordered(_evaluate_echelon, candidates, chunksize=8))
+        return list(pool.imap_unordered(_evaluate_candidate, candidates, chunksize=8))
 
 
 def widen(grids: dict[str, list[int]], edges: dict[str, str | None], steps: int) -> dict[str, list[int]]:
@@ -156,6 +167,28 @@ def grid_search(config: dict[str, Any], seeds: list[int], workers: int, niceness
     rows = sorted(done.values(), key=lambda r: tuple(r[k] for k in TARGET_KEYS))
     return {"rows": rows, "best": best, "history": history,
             "final_ranges": {k: [v[0], v[-1], v[1] - v[0]] for k, v in grids.items()}}
+
+
+def fine_check(config: dict[str, Any], seeds: list[int], workers: int, niceness: int = 10,
+               run=_run) -> dict[str, Any]:
+    """Supplementary: step-1 search around each rule's grid optimum (tuning years only)."""
+    fc = config["fine_check"]
+    centers = {"settled": [config["baseline"][k] for k in TARGET_KEYS],
+               "echelon": [config["echelon"][k] for k in TARGET_KEYS]}
+    out = {}
+    for kind, center in centers.items():
+        cfg = copy.deepcopy(config)
+        cfg["policy_kind"] = kind
+        cfg["widen_steps"] = int(fc["widen_steps"])
+        radius = {"depot_target": fc["depot_radius"], "store_a_target": fc["store_radius"],
+                  "store_b_target": fc["store_radius"]}
+        cfg["grid_search"] = {k: {"start": max(0, c - radius[k]), "stop": c + radius[k], "step": int(fc["step"])}
+                              for k, c in zip(TARGET_KEYS, center)}
+        print(f"fine check, {kind} rule, around {center}", flush=True)
+        result = grid_search(cfg, seeds, workers, niceness, run=run)
+        out[kind] = {"center": center, "best": result["best"], "history": result["history"],
+                     "n_candidates": len(result["rows"]), "rows": result["rows"]}
+    return out
 
 
 # ---------------------------------------------------------------- comparison
@@ -215,6 +248,9 @@ def main() -> None:
     gs = sub.add_parser("grid-search", help="tune the echelon targets on the tuning years")
     gs.add_argument("--workers", type=int, default=4)
     gs.add_argument("--nice", type=int, default=10)
+    fc = sub.add_parser("fine-check", help="supplementary: step-1 search around both rules' optima")
+    fc.add_argument("--workers", type=int, default=4)
+    fc.add_argument("--nice", type=int, default=10)
     cp = sub.add_parser("compare", help="settled vs echelon vs V2 on the tuning years")
     cp.add_argument("--v2-run-dirs", type=Path, nargs="*", default=[])
     args = parser.parse_args()
@@ -230,6 +266,12 @@ def main() -> None:
         summary = {k: v for k, v in result.items() if k != "rows"}
         summary.update({"tuning_seeds": [seeds[0], seeds[-1]], "n_candidates": len(result["rows"])})
         path = RESULTS_DIR / f"{stamp}_best.json"
+    elif args.command == "fine-check":
+        result = fine_check(config, tuning_seeds(config), args.workers, args.nice)
+        for kind, r in result.items():
+            save_rows(r.pop("rows"), RESULTS_DIR / f"{stamp}_fine_{kind}.csv")
+        summary = result
+        path = RESULTS_DIR / f"{stamp}_fine_check.json"
     else:
         summary = compare(config, args.v2_run_dirs)
         path = RESULTS_DIR / f"{stamp}_compare.json"
