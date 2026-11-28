@@ -127,5 +127,27 @@ def test_only_tuning_years_are_used(config, monkeypatch):
 
 
 def test_compare_needs_tuned_targets(config):
+    unset = copy.deepcopy(config)
+    unset["echelon"] = {k: None for k in eb.TARGET_KEYS}
     with pytest.raises(SystemExit, match="grid-search first"):
-        eb.compare(config, [])
+        eb.compare(unset, [])
+
+
+def test_tuned_echelon_targets_recorded(config):
+    assert [config["echelon"][k] for k in eb.TARGET_KEYS] == [120, 28, 36]
+
+
+def test_fine_check_searches_both_rules_around_their_optima(config):
+    seen = {}
+
+    def run(candidates, cfg, seeds, workers, niceness):
+        seen.setdefault(cfg["policy_kind"], []).extend(candidates)
+        center = {"settled": (61, 25, 31), "echelon": (117, 29, 36)}[cfg["policy_kind"]]
+        return _fake_run(center)(candidates, cfg, seeds, workers, niceness)
+
+    out = eb.fine_check(config, [0], workers=1, run=run)
+    assert out["settled"]["center"] == [60, 24, 32]
+    assert [out["settled"]["best"][k] for k in eb.TARGET_KEYS] == [61, 25, 31]
+    assert [out["echelon"]["best"][k] for k in eb.TARGET_KEYS] == [117, 29, 36]
+    depots = sorted({c[0] for c in seen["settled"]})
+    assert depots == list(range(50, 71))   # step 1, radius 10

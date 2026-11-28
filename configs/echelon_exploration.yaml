@@ -14,9 +14,18 @@ grid_search:
 # Widening step when a best value is on an edge: this many extra grid steps.
 widen_steps: 5
 
-# Tuned echelon targets, filled in from the grid search on the tuning years
-# (notes/echelon-exploration.md). null until the search has run.
+# Tuned echelon targets: grid search on the tuning years (D12 procedure, full grid,
+# no range needed widening). SLURM job 2124228, commit 26e0008; notes/echelon-exploration.md.
 echelon:
-  depot_target: null
-  store_a_target: null
-  store_b_target: null
+  depot_target: 120
+  store_a_target: 28
+  store_b_target: 36
+
+# Supplementary check (not the D12 procedure): step-1 search around each rule's grid
+# optimum, settled and echelon alike, to see what the coarse grid steps cost (Q28).
+# A window is widened by widen_steps if its best value lands on the window's edge.
+fine_check:
+  depot_radius: 10
+  store_radius: 4
+  step: 1
+  widen_steps: 5
