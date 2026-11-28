@@ -151,3 +151,9 @@ def test_fine_check_searches_both_rules_around_their_optima(config):
     assert [out["echelon"]["best"][k] for k in eb.TARGET_KEYS] == [117, 29, 36]
     depots = sorted({c[0] for c in seen["settled"]})
     assert depots == list(range(50, 71))   # step 1, radius 10
+
+
+def test_compare_extra_targets_paired_with_settled(config):
+    out = eb.compare(config, [], extra=[("settled", (60, 24, 32))])
+    same = out["settled_60_24_32_minus_settled"]
+    assert same["mean_difference"] == 0 and same["years_better"] == 0 and same["years"] == 20
