@@ -203,8 +203,13 @@ def paired(a: np.ndarray, b: np.ndarray) -> dict[str, float]:
             "years_better": int((d > 0).sum()), "years": int(len(d))}
 
 
-def compare(config: dict[str, Any], v2_run_dirs: list[Path]) -> dict[str, Any]:
-    """Settled baseline vs tuned echelon vs V2's selected checkpoints, tuning years only."""
+def compare(config: dict[str, Any], v2_run_dirs: list[Path],
+            extra: list[tuple[str, tuple[int, int, int]]] = ()) -> dict[str, Any]:
+    """Settled baseline vs tuned echelon vs V2's selected checkpoints, tuning years only.
+
+    ``extra`` adds more (rule, targets) pairs, e.g. the fine-check optima, each
+    compared year by year with the settled baseline and with V2.
+    """
     seeds = tuning_seeds(config)
     targets = [config["echelon"][k] for k in TARGET_KEYS]
     if any(t is None for t in targets):
@@ -216,6 +221,11 @@ def compare(config: dict[str, Any], v2_run_dirs: list[Path]) -> dict[str, Any]:
                            "settled_targets": [config["baseline"][k] for k in TARGET_KEYS],
                            "settled": settled, "echelon": echelon,
                            "echelon_minus_settled": paired(echelon_years, settled_years)}
+    extra_years = {}
+    for kind, t in extra:
+        name = f"{kind}_{t[0]}_{t[1]}_{t[2]}"
+        extra_years[name], out[name] = per_year_rewards(POLICIES[kind](*t, config=config), seeds, config)
+        out[f"{name}_minus_settled"] = paired(extra_years[name], settled_years)
 
     if v2_run_dirs:
         from stable_baselines3 import DQN
@@ -238,6 +248,9 @@ def compare(config: dict[str, Any], v2_run_dirs: list[Path]) -> dict[str, Any]:
         out.update({"v2_per_seed": v2, "v2_minus_echelon": paired(v2_mean_years, echelon_years),
                     "v2_minus_settled": paired(v2_mean_years, settled_years),
                     "v2_minus_echelon_per_seed": {s: paired(y, echelon_years) for s, y in zip(v2, v2_years)}})
+        for name, years in extra_years.items():
+            out[f"v2_minus_{name}"] = paired(v2_mean_years, years)
+            out[f"v2_minus_{name}_per_seed"] = {s: paired(y, years) for s, y in zip(v2, v2_years)}
     return out
 
 
@@ -253,6 +266,8 @@ def main() -> None:
     fc.add_argument("--nice", type=int, default=10)
     cp = sub.add_parser("compare", help="settled vs echelon vs V2 on the tuning years")
     cp.add_argument("--v2-run-dirs", type=Path, nargs="*", default=[])
+    cp.add_argument("--extra", nargs="*", default=[], metavar="RULE:D,A,B",
+                    help="more targets to compare, e.g. settled:59,26,33 echelon:117,26,33")
     args = parser.parse_args()
 
     config = load_echelon_config()
@@ -273,7 +288,8 @@ def main() -> None:
         summary = result
         path = RESULTS_DIR / f"{stamp}_fine_check.json"
     else:
-        summary = compare(config, args.v2_run_dirs)
+        extra = [(r.split(":")[0], tuple(int(x) for x in r.split(":")[1].split(","))) for r in args.extra]
+        summary = compare(config, args.v2_run_dirs, extra)
         path = RESULTS_DIR / f"{stamp}_compare.json"
     path.write_text(json.dumps(summary, indent=2, default=float))
     print(json.dumps(summary, indent=2, default=float))
