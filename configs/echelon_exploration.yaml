@@ -1,0 +1,22 @@
+# Echelon order-up-to policy: an EXPLORATORY reference for issue #9 (Q28).
+# Not part of the settled setup. The settled baseline (D8-D12, configs/default.yaml)
+# is unchanged. Everything else (environment, costs, seeds, action grids) comes from
+# configs/default.yaml; this file only overrides the grid ranges and records the result.
+
+# Grid ranges: the D12 ranges. Following the D12 procedure, a range is widened
+# automatically if the best value lands on its edge; the ranges actually searched
+# are written to the results and to notes/echelon-exploration.md.
+grid_search:
+  depot_target: {start: 30, stop: 200, step: 10}   # echelon target: system-wide stock
+  store_a_target: {start: 20, stop: 80, step: 4}
+  store_b_target: {start: 20, stop: 80, step: 4}
+
+# Widening step when a best value is on an edge: this many extra grid steps.
+widen_steps: 5
+
+# Tuned echelon targets, filled in from the grid search on the tuning years
+# (notes/echelon-exploration.md). null until the search has run.
+echelon:
+  depot_target: null
+  store_a_target: null
+  store_b_target: null
