@@ -6,14 +6,14 @@ Still open after night 2: Q2, Q3, Q6, Q7, Q10, and everything from Q12 on.
 Each item names the related decision ID, or "new" if it is not in CLAUDE.md yet
 (I propose adding those to Section 3).
 
-## Where each item is being answered (as of 2026-11-28)
+## Where each item is being answered (as of 2026-11-29)
 
 Only what is written in CLAUDE.md counts as decided. Votes on GitHub are input to that.
 
 | Item | GitHub | Replies so far | Note |
 |---|---|---|---|
 | D13–D17 (DQN setup) | #3 | 1 of 3 (A, A, B, A, A) | D15 vote B (500k first) differs from the provisional 2M; data reply posted in #3: every V2 seed's best checkpoint came after 500k steps. |
-| D18–D20 (evaluation, scope reduction) | #4 | 1 of 3 (B, B, C) | D19 B (lost sales per store) is implemented in PR #7, waiting for the decision. D20 C names a reduction; it has not been triggered. |
+| D18–D20 (evaluation, scope reduction) | #4 | 1 of 3 (B, B, C) | D19 B (lost sales per store) was merged in PR #7; the CLAUDE.md/README text is updated in PR #14 (still provisional). D20 C names a reduction; it has not been triggered. |
 | D24, D25 (workflow) | #5 | 1 of 3 (A with names later, B) | D24 names still missing. |
 | Q27 (how to report the gap) | #8 | none | |
 | Q28 (baseline strength) | #9 | none | |
