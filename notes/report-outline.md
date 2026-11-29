@@ -25,7 +25,7 @@ We built a simulator of a depot and two stores that differ in demand and deliver
 - **3.2 DQN.** Stable-Baselines3 DQN, flat 405 actions, 2×256 network, observation scaling constants, reward ÷100 in training only, truncation handled as a timeout so values still bootstrap (D13–D17; Q13).
   - **Table 3:** hyperparameters of the first run (V0) next to the final one (V2), with reward centering explained. Source: `configs/default.yaml`, `configs/tuning_round_1/`.
 - **3.3 Evaluation protocol.** Same seeds give the same demand and starting stock for both methods. Seed ranges: tuning 100000–100019, test 900000–900049, training 200000–200004. Metrics (D19). DQN may select checkpoints and variants on the tuning years; the test years are used once (D18).
-  - [open: D19] whether lost sales per store is a reported metric (PR #7).
+  - D19 includes lost sales per store per year (option B, PR #7 merged; still provisional, the team can object).
   - [open: #10] average-stock timing and fill-rate pooling (Q2, Q3) are described as implemented; the text may need a line once the team confirms them.
 
 ### 4. Results
@@ -49,7 +49,7 @@ We built a simulator of a depot and two stores that differ in demand and deliver
 - **4.6 What DQN does differently.**
   - **Table 8:** gain decomposition: revenue +834, holding cost +340, lost sales −66 at Store A and −17 at Store B. Source: `notes/tuning-round-1.md`.
   - Narrative: less stock at the depot (cost 1 per unit per day) and more on the store shelves (cost 2), which buys more sales than it costs.
-  - [open: D19] per-store lost-sales rows in Tables 4–6 if PR #7 is accepted.
+  - Tables 4–6 include per-store lost-sales rows (D19 B, PR #7 merged).
 
 ### 5. Discussion and limitations
 - **Baseline strength.** The settled depot rule ignores store stock (D8) and the targets move in grid steps (D12). [open: Q28, #9] whether this is discussed in words only, or with an extra reference heuristic next to the settled baseline. Exploratory input on the tuning years is in `notes/echelon-exploration.md` (PR #13): an echelon depot rule is no better, while step-1 targets shrink V2's tuning-year lead from about +487 to about +159 per year. These numbers are not a team result yet, so they don't go in the report unless the team chooses to include them.
@@ -85,5 +85,5 @@ The plots live in `results/` on the cluster, which is not committed, so they nee
 ## Still to agree before writing
 
 - [open: D24, #5] who writes which section.
-- [open: Q27, #8] uncertainty presentation; [open: Q28, #9] baseline-strength discussion; [open: D19, PR #7] lost sales per store; [open: #10] small implementation details.
+- [open: Q27, #8] uncertainty presentation; [open: Q28, #9] baseline-strength discussion; [open: #10] small implementation details.
 - Not covered by any decision yet: the report's format, length limit and deadline (course requirements). Worth a quick check before drafting.
