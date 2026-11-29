@@ -125,7 +125,7 @@ These were decided by Acar as provisional choices; the team can object.
 - The learning method is Stable-Baselines3's DQN, trained directly on the Gymnasium environment. [D13]
 - Both methods are tested on the same 50 test years (seeds from the test range in the config), DQN with 5 training seeds, and every day of the year counts (no warm-up exclusion). [D18]
 - One environment step starts at the end-of-day decision and ends at the next decision, so a step's reward is the next day's sales minus today's holding cost, and the year starts at the day-0 decision before any demand. [D26]
-- Results are reported as undiscounted 365-day profit, fill rate per store and overall, and average stock per location. [D19]
+- Results are reported as undiscounted 365-day profit, fill rate per store and overall, average stock per location, and lost sales per store. [D19]
 - DQN picks one of the 405 order/shipment combinations directly, with no actions blocked. [D14]
 - Each training seed gets 2 million steps (about 5,500 simulated years) in the first run. [D15]
 - DQN uses Stable-Baselines3's default settings with a two-layer network of 256 units each and a discount factor of 0.99, and each observation value is divided by a fixed constant from the config (chosen from the stock levels seen in baseline runs) without changing the simulation itself. [D16]
