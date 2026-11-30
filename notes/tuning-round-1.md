@@ -128,6 +128,7 @@ Raw output (not committed) is in `results/tuning1/20261115-114254_test/`: `test.
 | 200004 | 700k | 97,035 | 97,129 | +514 | 46 of 50 |
 
 - **Paired** (same test year, V2 averaged over the 5 seeds, minus baseline): **+494 per year**, std 316 across years. That is a standard error of about 45, so the gap is about 11 standard errors. The 5-seed average is better in 47 of 50 years.
+- **Per-year data:** the baseline's and each V2 seed's results for all 50 test years are in [`notes/data/test-years/`](data/test-years/).
 - **Where the gain comes from** (5-seed mean vs baseline, per year):
 
   | | Change per year |

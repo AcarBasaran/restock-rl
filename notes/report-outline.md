@@ -79,7 +79,7 @@ The plots live in `results/` on the cluster, which is not committed, so they nee
 | Figure 3: first-run test reward per seed | exists | `results/dqn/20261115-070241/test_reward_by_seed.png` |
 | Figure 4: tuning-round learning curves | exists | `results/tuning1/20261115-114120/learning_curves.png` |
 | Figure 5: checkpoint scores | exists | `results/tuning1/20261115-114120/checkpoint_scores.png` |
-| Figure 6: paired per-year differences | to make from saved per-year CSVs; depends on Q27 | `results/tuning1/*_test*/` |
+| Figure 6: paired per-year differences | to make from the committed per-year CSVs; depends on Q27 | `notes/data/test-years/` |
 | Tables 1–8, A1 | numbers exist | notes listed above |
 
 ## Still to agree before writing
