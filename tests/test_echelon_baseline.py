@@ -1,6 +1,7 @@
 """Tests for the exploratory echelon order-up-to policy (issue #9, Q28)."""
 
 import copy
+import json
 
 import numpy as np
 import pytest
@@ -157,3 +158,54 @@ def test_compare_extra_targets_paired_with_settled(config):
     out = eb.compare(config, [], extra=[("settled", (60, 24, 32))])
     same = out["settled_60_24_32_minus_settled"]
     assert same["mean_difference"] == 0 and same["years_better"] == 0 and same["years"] == 20
+
+
+# ---------------------------------------------------------------- --v2-run-dirs check (review on PR #13)
+def _v2_run(path, seed, **changes):
+    """A fake run folder; ``changes`` overrides run.json fields or sets selected_on."""
+    v2 = eb.load_run_config(eb.V2_CONFIG)
+    meta = {"variant": "V2", "seed": seed, "config": v2, "total_timesteps": v2["dqn"]["total_timesteps"]}
+    selected_on = changes.pop("selected_on", "tuning")
+    meta.update(changes)
+    path.mkdir(parents=True)
+    (path / "run.json").write_text(json.dumps(meta))
+    (path / "best_checkpoint.json").write_text(json.dumps({"selected_on": selected_on, "best": {}}))
+    return path
+
+
+def test_v2_run_check_accepts_v2_runs(tmp_path):
+    runs = [_v2_run(tmp_path / f"seed_index_{i}", 200000 + i) for i in range(5)]
+    eb.check_v2_runs(runs)
+
+
+def _other_variant_config():
+    return eb.load_run_config(eb.V2_CONFIG.with_name("v1.yaml"))
+
+
+@pytest.mark.parametrize("changes, message", [
+    ({"variant": "V1"}, "variant V1, expected V2"),
+    ({"variant": None}, "expected V2"),
+    ({"config": "other"}, "config differs"),
+    ({"total_timesteps": 50_000}, "50000 steps"),
+    ({"selected_on": "test"}, "not selected on the tuning years"),
+])
+def test_v2_run_check_refuses_other_runs(tmp_path, changes, message):
+    if changes.get("config") == "other":
+        changes = {"config": _other_variant_config()}
+    good = _v2_run(tmp_path / "good", 200000)
+    bad = _v2_run(tmp_path / "bad", 200001, **changes)
+    with pytest.raises(ValueError, match=message):
+        eb.check_v2_runs([good, bad])
+
+
+def test_v2_run_check_refuses_a_seed_twice(tmp_path):
+    runs = [_v2_run(tmp_path / "a", 200000), _v2_run(tmp_path / "b", 200000)]
+    with pytest.raises(ValueError, match="more than once"):
+        eb.check_v2_runs(runs)
+
+
+def test_compare_checks_v2_runs_before_evaluating(config, tmp_path, monkeypatch):
+    monkeypatch.setattr(eb, "per_year_rewards", lambda *a, **k: pytest.fail("evaluated before the check"))
+    bad = _v2_run(tmp_path / "v1_run", 200000, variant="V1")
+    with pytest.raises(ValueError, match="expected V2"):
+        eb.compare(config, [bad])

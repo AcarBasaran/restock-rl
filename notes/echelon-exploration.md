@@ -31,7 +31,7 @@ Q28 asks whether the settled order-up-to rule is strong enough to support a 0.5%
   - Highest mean undiscounted 365-day reward wins.
   - A range is widened automatically if its best value lands on the edge. None did.
   - SLURM job 2124228 (commit `26e0008`, 4 cores, 1 min 33 s).
-- **Comparison:** `python -m src.echelon_baseline compare --v2-run-dirs …` on the login node, about 70 s. It evaluates the settled rule, the echelon rule and V2's 5 selected checkpoints on the same tuning years. Re-scoring the V2 checkpoints reproduced their stored tuning scores exactly.
+- **Comparison:** `python -m src.echelon_baseline compare --v2-run-dirs …` on the login node, about 70 s. It evaluates the settled rule, the echelon rule and V2's 5 selected checkpoints on the same tuning years. Re-scoring the V2 checkpoints reproduced their stored tuning scores exactly. Before evaluating anything, it refuses any folder that is not a V2 run: it checks the variant, the exact V2 config, the full 2M steps, selection on the tuning years, and that no training seed appears twice.
 
 ## Result (20 tuning years)
 

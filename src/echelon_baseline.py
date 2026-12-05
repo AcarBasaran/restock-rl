@@ -53,9 +53,11 @@ from src import baseline
 from src.baseline import OrderUpToPolicy, best_row, edge_report, inclusive_range, round_to_grid, save_rows
 from src.env import load_config, split_shipments
 from src.evaluate import evaluate, seed_range
+from src.train_dqn import load_run_config
 
 ROOT = Path(__file__).resolve().parent.parent
 ECHELON_CONFIG = ROOT / "configs" / "echelon_exploration.yaml"
+V2_CONFIG = ROOT / "configs" / "tuning_round_1" / "v2.yaml"
 RESULTS_DIR = ROOT / "results" / "echelon"
 TARGET_KEYS = ("depot_target", "store_a_target", "store_b_target")
 
@@ -203,6 +205,34 @@ def paired(a: np.ndarray, b: np.ndarray) -> dict[str, float]:
             "years_better": int((d > 0).sum()), "years": int(len(d))}
 
 
+def check_v2_runs(run_dirs: list[Path], v2_config: dict[str, Any] | None = None) -> None:
+    """Refuse any run folder that is not a V2 run selected on the tuning years.
+
+    Without this, a folder of another variant passed to ``--v2-run-dirs`` would
+    be reported as V2. The checks match those for V2's extra seeds in
+    ``src/tuning.py``: variant V2, exactly the V2 config, its full step count,
+    a checkpoint selected on the tuning years, and no training seed twice.
+    """
+    if v2_config is None:
+        v2_config = load_run_config(V2_CONFIG)
+    seeds = []
+    for run_dir in run_dirs:
+        meta = json.loads((run_dir / "run.json").read_text())
+        best = json.loads((run_dir / "best_checkpoint.json").read_text())
+        if meta.get("variant") != "V2":
+            raise ValueError(f"{run_dir}: variant {meta.get('variant')}, expected V2")
+        if meta.get("config") != v2_config:
+            raise ValueError(f"{run_dir}: config differs from configs/tuning_round_1/v2.yaml")
+        if meta.get("total_timesteps") != v2_config["dqn"]["total_timesteps"]:
+            raise ValueError(f"{run_dir}: {meta.get('total_timesteps')} steps, "
+                             f"expected {v2_config['dqn']['total_timesteps']}")
+        if best.get("selected_on") != "tuning":
+            raise ValueError(f"{run_dir}: checkpoint was not selected on the tuning years")
+        seeds.append(meta["seed"])
+    if len(set(seeds)) != len(seeds):
+        raise ValueError(f"a training seed appears more than once: {sorted(seeds)}")
+
+
 def compare(config: dict[str, Any], v2_run_dirs: list[Path],
             extra: list[tuple[str, tuple[int, int, int]]] = ()) -> dict[str, Any]:
     """Settled baseline vs tuned echelon vs V2's selected checkpoints, tuning years only.
@@ -214,6 +244,7 @@ def compare(config: dict[str, Any], v2_run_dirs: list[Path],
     targets = [config["echelon"][k] for k in TARGET_KEYS]
     if any(t is None for t in targets):
         raise SystemExit("echelon targets are not set in configs/echelon_exploration.yaml; run grid-search first")
+    check_v2_runs(v2_run_dirs)   # before any evaluation, so a wrong folder fails at once
 
     settled_years, settled = per_year_rewards(baseline.tuned_policy(config), seeds, config)
     echelon_years, echelon = per_year_rewards(EchelonOrderUpToPolicy(*targets, config=config), seeds, config)
@@ -235,8 +266,6 @@ def compare(config: dict[str, Any], v2_run_dirs: list[Path],
         v2_years, v2 = [], {}
         for run_dir in v2_run_dirs:
             best = json.loads((run_dir / "best_checkpoint.json").read_text())
-            if best["selected_on"] != "tuning":
-                raise ValueError(f"{run_dir}: checkpoint was not selected on the tuning years")
             seed = json.loads((run_dir / "run.json").read_text())["seed"]
             model = DQN.load(run_dir / "checkpoints" / best["best"]["checkpoint"], device="cpu")
             years, summary = per_year_rewards(GreedyDQNPolicy(model, config), seeds, config)
