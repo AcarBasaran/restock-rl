@@ -1,12 +1,34 @@
 # Open questions
 
 Logged during the overnight runs. Items still open are not decided; where code needed some behavior, it uses the suggested default, marked provisional.
-Still open after night 2: Q2, Q3, Q6, Q7, Q10, and everything from Q12 on.
+The table below shows what is still open and where each item is being answered.
 
 Each item names the related decision ID, or "new" if it is not in CLAUDE.md yet
 (I propose adding those to Section 3).
 
+## Where each item is being answered (as of 2026-12-05)
+
+Only what is written in CLAUDE.md counts as decided. Votes on GitHub are input to that.
+
+| Item | GitHub | Replies so far | Note |
+|---|---|---|---|
+| D13–D17 (DQN setup) | #3 | 1 of 3 (A, A, B, A, A) | D15 vote B (500k first) differs from the provisional 2M; data reply posted in #3: every V2 seed's best checkpoint came after 500k steps. |
+| D18–D20 (evaluation, scope reduction) | #4 | 1 of 3 (B, B, C) | D19 B (lost sales per store) was merged in PR #7. The CLAUDE.md/README text is in PR #14: one teammate approved it, and it is not merged yet. #16 proposes closing D20's "which reduction" as not needed. |
+| D24, D25 (workflow) | #5 | 1 of 3 (A with names later, B) | The code is done, so #18 now asks who writes which part of the report. |
+| Decisions behind the final result: D16 tuning round (Q20), D18 selection and 5 seeds (Q21, Q26), D26 (Q1), D20 reduction | #16 | new | Made after #3–#5 were opened, so the team was never asked about them. A = keep. |
+| Q27 (how to report the gap) | #8 | no votes | The holdout question asked there is now Q29 in #17. |
+| Q28 (baseline strength) | #9 | no votes | Exploratory data on the tuning years is posted in #9. The code is in PR #13, which is not to be merged before Q28 is decided. |
+| Q29 (fresh holdout years) | #17 | new | Raised in #8. |
+| Final report: parts and course requirements (D24) | #18 | new | Outline: `notes/report-outline.md`. |
+| Q2, Q3, Q6, Q7, Q12, Q13, Q22 (implemented details) | #10 | no votes | Option A is always "keep what is implemented". |
+| D23 / Q17 (logging) | — | — | Acar decides directly. In practice the code logs CSV only (SB3 Monitor and `checkpoint_scores.csv`); TensorBoard is not used. |
+| Q10, Q16, Q25 (stale CLAUDE.md wording) | — | — | Acar approves; Q16 and Q25 touch Section 2. |
+| Q14, Q15, Q23 (cluster account, quota, shared slots) | — | — | Acar's infrastructure questions. |
+| Q24 ("clearly below") | — | — | Did not matter: tuned DQN is above the baseline. |
+
 ## Q1 · new · How does one environment step map onto the day, and what happens on the first day?
+
+**Team confirmation asked in #16.**
 
 **Status: DECIDED** as D26 (provisional, by Acar): keep the current step boundaries.
 
@@ -33,6 +55,8 @@ first day's demand.
 
 ## Q2 · D19 · At what point in the day is "average stock" measured?
 
+**Asked in #10.**
+
 - **Provisional (in `src/evaluate.py`):** the stock that is charged for
   holding: end of the decision day, after shipments left. In-transit units
   are not counted.
@@ -42,6 +66,8 @@ first day's demand.
   methods pay).
 
 ## Q3 · D19 · How are fill rates combined over several years?
+
+**Asked in #10.**
 
 - **Provisional:** the summary pools all years (total sales ÷ total demand);
   per-year fill rates are also kept in each episode's results.
@@ -72,6 +98,8 @@ first day's demand.
 
 ## Q6 · new (D12 detail) · Which number does the grid search maximize?
 
+**Asked in #10.**
+
 - **Provisional (in `src/baseline.py`):** the mean undiscounted 365-day
   reward over the tuning years (the main evaluation metric).
 - **Alternative:** the mean discounted reward with γ = 0.99 (DQN's training
@@ -81,6 +109,8 @@ first day's demand.
 - **Suggested default:** undiscounted (matches the main metric).
 
 ## Q7 · new (D12 detail) · What are "20 simulated years per candidate"?
+
+**Asked in #10.**
 
 - **Provisional:** 20 separate 365-day years, each starting from fresh random
   stock, on tuning seeds 100000–100019, the same 20 for every candidate.
@@ -135,6 +165,8 @@ first day's demand.
 
 ## Q12 · D18 detail · Which numbers are the 5 DQN training seeds?
 
+**Asked in #10.**
+
 - D18 fixes 5 seeds but not their values. **Provisional (in the config):**
   200000–200004. SB3 uses the seed for the network, exploration and the
   first `reset()`; later training years continue that environment's random
@@ -143,6 +175,8 @@ first day's demand.
 - **Suggested default:** keep.
 
 ## Q13 · D16 detail · Exact rule for the observation scaling constants
+
+**Asked in #10.**
 
 - D16 says "chosen from the observed ranges in the baseline runs" but not
   how. **Provisional rule:** the maximum of each feature while the tuned
@@ -211,6 +245,8 @@ first day's demand.
 
 ## Q19 · D20 · The first DQN run clearly fails: what next?
 
+**Team confirmation asked in #16.**
+
 **Status (night 3): decided (provisional) in D20.** One focused tuning round first; scope reduction if the best tuned DQN is still clearly below the baseline on the tuning years. Which reduction is still open.
 
 - Result (see `notes/dqn-vs-baseline.md`): DQN scores 67,764 ± 21,110 per year
@@ -226,6 +262,8 @@ first day's demand.
   first, using tuning years for selection, then decide D20.
 
 ## Q20 · D16 · Which hyperparameters to revisit first (likely causes)
+
+**Team confirmation asked in #16.**
 
 **Status (night 3): decided (provisional) in D16.** Tuning round 1 = fixed variants V0–V3, 3 seeds each.
 
@@ -249,6 +287,8 @@ first day's demand.
 
 ## Q21 · Q18 follow-up · Checkpoint diagnostic on the tuning years
 
+**Team confirmation asked in #16.**
+
 **Status (night 3): decided (provisional) in D18.** DQN may select on the tuning years; test years only once for the selected configuration.
 
 - To diagnose the failure I evaluated the 500k / 1M / 1.5M / 2M checkpoints
@@ -265,6 +305,8 @@ first day's demand.
 ## Logged during night 3
 
 ## Q22 · D16/D18 detail · Which 3 seeds per variant in tuning round 1?
+
+**Asked in #10.**
 
 - I used the first three training seeds (200000, 200001, 200002) for every
   variant, so the variants are compared on the same seeds. V0 on these seeds
@@ -303,6 +345,8 @@ first day's demand.
 
 ## Q26 · D18/D20 · What comes after tuning round 1?
 
+**Team confirmation asked in #16.**
+
 **Status: decided (provisional) in D18.** V2 gets 5 seeds. Seeds 200003–4 were trained and tested once. Result over all 5 seeds: 97,108 ± 72 vs 96,614 (`notes/tuning-round-1.md`). Whether tuning is finished is still a team call (D20).
 
 - V2 beat the baseline on the test years by +514 per year (+0.5%; better
@@ -318,6 +362,8 @@ first day's demand.
 
 ## Q27 · D19 · How to report a small difference
 
+**Asked in #8.**
+
 - The gap is small in relative terms (0.5%) but very consistent: paired
   per-year std 317, so the gap is about 11 standard errors.
 - **Question:** which uncertainty goes in the report? Options: the spread
@@ -327,6 +373,8 @@ first day's demand.
   paired per-year difference with the number of years DQN is better.
 
 ## Q28 · Section 2 / D8 · Is the order-up-to baseline strong enough for a 0.5% claim?
+
+**Asked in #9.**
 
 - DQN's gain comes from holding less stock at the depot and more on the
   store shelves. Under D8 the baseline's depot rule ignores store stock,
@@ -341,3 +389,16 @@ first day's demand.
 **Status of Q24 (night 3):** the best tuned DQN is above the baseline on
 the tuning years (97,027 vs 96,525), so the "clearly below" threshold did
 not matter this round. It is still undefined.
+
+## Q29 · D18 · Fresh holdout years for the final comparison
+
+**Asked in #17** (raised by a teammate in #8).
+
+- The 50 test years (900000–900049) were used to evaluate the first DQN run
+  and then V2. Nothing was selected on them, but the first run's test result
+  was seen before the tuning round was designed.
+- A fresh range only needs one evaluation of the baseline and V2's 5
+  checkpoints, all already selected, with no retraining. The proposed range
+  is seeds 950000–950049, which nothing has used so far.
+- **Question:** keep the current test years (A), make the fresh range the
+  headline (B), or report it only as a check (C)?
