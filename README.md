@@ -93,6 +93,8 @@ sbatch --job-name=restock-v2-seeds34 --cpus-per-task=2 --mem=4G \
        --extra-dir /scratch/$USER/restock-rl/runs/tuning1_v2_extra
 ```
 
+**Per-year test results.** Because `results/` is not committed, the per-year results of the final comparison are copied into [`notes/data/test-years/`](notes/data/test-years/): one CSV for the baseline and one for each of the 5 V2 seeds, 50 test years each. That folder's README explains the columns and lists the checks.
+
 All numbers (demand, delivery times, costs, action grids, seed ranges, grid ranges, DQN hyperparameters) are in `configs/default.yaml`.
 
 ## Design decisions beyond the proposal
