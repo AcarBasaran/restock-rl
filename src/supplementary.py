@@ -330,6 +330,47 @@ def run_behaviour(checkpoint_dir: Path, archive: Path = ARCHIVE, material: Path 
     return record
 
 
+def behaviour_posthoc(archive: Path = ARCHIVE, material: Path = MATERIAL) -> str:
+    """Post-hoc checks from the saved behaviour logs only (no policy is run).
+
+    Added after the run: a nested R² (own position + the 6 observation values), because
+    the plan's depot models were not nested; and direct correlations of each request
+    with the other store's stock and with the depot's own position.
+    """
+    def load(name):
+        with open(archive / "behaviour" / f"{name}_decisions.csv", newline="") as f:
+            return [{k: float(v) for k, v in r.items()} for r in csv.DictReader(f)]
+    v2_files = sorted((archive / "behaviour").glob("v2_*_decisions.csv"))
+    logs = {"settled": load("settled"), "echelon": load("echelon"),
+            "v2": [r for p in v2_files for r in load(p.name.replace("_decisions.csv", ""))]}
+    names = {"settled": "Settled", "echelon": "Echelon", "v2": "V2 DQN (5 seeds pooled)"}
+    L = ["# Behaviour: post-hoc checks from the saved logs", "",
+         "Computed by `python -m src.supplementary behaviour-posthoc` from `archive/behaviour/*_decisions.csv`; no policy "
+         "was run. These checks were added after the run. The plan's depot R² models were not nested (the depot position "
+         "uses today's shipments, which are not among the 6 observation values), so a nested model is added here.", "",
+         "| Policy | R² own position → own + 6 values: depot order | request A | request B | corr(order, depot position) "
+         "| corr(request B, Store A stock) | corr(request A, Store B stock) | Mean (requested A+B) ÷ depot stock | Days requesting 32 for A "
+         "| Mean request B when Store A ≤ 2 / ≥ 8 |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for p in POLICY_ORDER:
+        rows = logs[p]
+        lv = implied_levels(rows)
+        pos, X = lv["_positions"], np.column_stack([_array(rows, f) for f in FEATURES])
+        r2 = {}
+        for loc, dec in (("depot", "order"), ("store_a", "req_a"), ("store_b", "req_b")):
+            y = _array(rows, dec)
+            r2[loc] = f"{_r2(y, pos[loc]):.2f} → {_r2(y, np.column_stack([pos[loc], X])):.2f}"
+        sa, rb = _array(rows, "store_a"), _array(rows, "req_b")
+        ratio = ((_array(rows, "req_a") + rb) / np.maximum(_array(rows, "depot"), 1)).mean()
+        L.append(f"| {names[p]} | {r2['depot']} | {r2['store_a']} | {r2['store_b']} | "
+                 f"{_corr(_array(rows, 'order'), pos['depot']):+.2f} | {_corr(rb, sa):+.2f} | "
+                 f"{_corr(_array(rows, 'req_a'), _array(rows, 'store_b')):+.2f} | {ratio:.2f} | "
+                 f"{100 * (_array(rows, 'req_a') == 32).mean():.1f}% | {rb[sa <= 2].mean():.1f} / {rb[sa >= 8].mean():.1f} |")
+    text = "\n".join(L) + "\n"
+    (material / "behaviour").mkdir(parents=True, exist_ok=True)
+    (material / "behaviour" / "posthoc.md").write_text(text)
+    return text
+
+
 # ---------------------------------------------------------------- robustness
 def run_robustness(checkpoint_dir: Path, archive: Path = ARCHIVE, material: Path = MATERIAL,
                    checkpoints: dict[int, tuple[str, str]] = V2_CHECKPOINTS,
@@ -391,7 +432,11 @@ def main() -> None:
     for name in ("behaviour", "robustness"):
         p = sub.add_parser(name)
         p.add_argument("--checkpoint-dir", type=Path, required=True, help="folder with the results-v1 checkpoint files")
+    sub.add_parser("behaviour-posthoc", help="post-hoc checks from the saved behaviour logs (no policy is run)")
     args = parser.parse_args()
+    if args.cmd == "behaviour-posthoc":
+        print(behaviour_posthoc())
+        return
     if args.cmd == "behaviour":
         record = run_behaviour(args.checkpoint_dir)
         print((MATERIAL / "behaviour" / "behaviour.md").read_text())
