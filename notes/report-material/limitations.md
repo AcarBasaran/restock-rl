@@ -6,7 +6,7 @@ Numbers are from `facts-sheet.md` unless a file is named.
 - V2's gain over the settled baseline is **+0.44% on the holdout years** (+429 per year) and **+0.51% on the test years** (+494).
 - The year-to-year spread of either policy is larger than the gap: the settled baseline's std over years is 1,067 (holdout) and 1,156 (test).
 - The paired comparison is what makes the gap clear. On the same demand the std of the difference is about 300, the standard error 43–45, and V2 is better in 47 of 50 years on both sets.
-- No formal significance test was run (D27, option B).
+- The main text uses no formal significance test (D27). Paired t-tests, Wilcoxon signed-rank tests and bootstrap 95% CIs, computed afterwards from the saved per-year results only, go in an appendix only (`statistics.md`).
 
 ## Number of seeds
 - **5 training seeds** for V2. The spread across seeds is small (± 48 on the holdout years, ± 72 on the test years), but 5 is still a small sample.
@@ -31,14 +31,16 @@ Numbers are from `facts-sheet.md` unless a file is named.
 - Training optimizes discounted reward (γ = 0.99); the report metric is undiscounted 365-day profit. Both come from the proposal.
 - The learning curves are ε-greedy training reward, so they sit below the greedy scores.
 
-## Robustness to shifted demand (supplementary; `robustness.md`)
-- **DQN was trained only on the original demand** (Poisson 20 at Store A, 10 at Store B), and the baselines were tuned only on it. Under shifted demand, with no retraining or retuning, on fresh seeds 970000–970049, **DQN's advantage does not hold:**
-  - **Both means −20%:** V2 earns 65,190 against the settled rule's 69,428, so V2 − settled is −4,238 per year and V2 is better in 0 of 50 years; against the echelon rule, −1,186. Every policy over-supplies the lower demand, and V2 holds the most store stock (12.5 / 14.3 units, against 8.5 / 8.7 for the settled rule).
-  - **Both means +20%:** V2 still beats the settled rule (+444, 50 of 50) but loses clearly to the echelon rule (−3,628, 0 of 50).
-  - **Store B mean 15:** V2 beats the settled rule (+503, 50 of 50) and loses to the echelon rule (−2,139, 0 of 50).
+## Robustness to shifted demand (supplementary; `robustness.md`; D31)
+- **DQN was trained only on the original demand** (Poisson 20 at Store A, 10 at Store B), and the baselines were tuned only on it. Under shifted demand, with no retraining or retuning, on fresh seeds 970000–970049, **DQN's advantage does not hold.**
+- **Only the Poisson demand means change.** The lead times (depot 2 days, Store A 1 day, Store B 3 days), prices, holding costs and action grid are the same as in the main setting.
+  - **Both demand means −20%** (A 16, B 8): V2 earns 65,190 against the settled rule's 69,428, so V2 − settled is −4,238 per year and V2 is better in 0 of 50 years; against the echelon rule, −1,186. Every policy over-supplies the lower demand, and V2 holds the most store stock (12.5 / 14.3 units, against 8.5 / 8.7 for the settled rule).
+  - **Both demand means +20%** (A 24, B 12): V2 still beats the settled rule (+444, 50 of 50) but loses clearly to the echelon rule (−3,628, 0 of 50).
+  - **Store B demand mean 15** (A 20, B 15; Store B's daily demand is Poisson with mean 15 instead of 10, and its lead time is still 3 days): V2 beats the settled rule (+503, 50 of 50) and loses to the echelon rule (−2,139, 0 of 50).
   - **On the original demand** (the same new seeds): V2 +550 vs settled and +694 vs echelon, in line with the headline.
 - This is consistent with the behaviour analysis: V2 learned a near-constant depot order (30 on 86% of days, about the original total mean demand of 30 per day), which doesn't adjust to a different demand level. An order-up-to rule reacts through its inventory position. The higher echelon target (120) pulls more stock through when demand is higher. V2's orders under shifted demand were not logged, so this link is an interpretation of the stock and lost-sales numbers, not a measurement.
 - **So the result is specific to the demand the policy was trained on.** A DQN would need retraining (or training over a range of demands) to keep its edge, while the order-up-to rules degrade more gracefully.
+- **How the report uses this (D31):** stated plainly here, in the limitations, and in one sentence in the conclusion. The headline (holdout years, then test years, both at the original demand) is unchanged.
 
 ## Lost data
 - The cluster scratch folder was purged, some time between 2026-12-05 and 2026-12-28.

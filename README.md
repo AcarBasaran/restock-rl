@@ -9,7 +9,7 @@ DQN vs. a tuned order-up-to policy for inventory control in a depot + two-store 
   - The first, untuned DQN failed clearly. After one tuning round fixed in advance, reward centering made training stable.
   - The selected variant (V2) beats both baselines on the fresh holdout years (the headline) and on the test years, by about 0.4–0.5% of profit, in 47–50 of 50 years.
   - It wins by running the depot as a steady pass-through and letting the proportional split send stock to the stores, coordinating the two stores (`notes/report-material/behaviour/`).
-- **Caveat** (supplementary): the edge is specific to the demand DQN was trained on. Under demand shifted by ±20% with no retraining, it loses to at least one baseline (`notes/report-material/robustness.md`).
+- **Caveat** (supplementary, reported in the limitations): the edge is specific to the demand DQN was trained on. With no retraining, it loses to at least one baseline when both stores' demand means shift by ±20%, or when Store B's demand mean rises from 10 to 15 per day. Lead times are unchanged in every setting (`notes/report-material/robustness.md`).
 
 ## Final results
 
@@ -221,9 +221,10 @@ These were decided by Acar as provisional choices; the team can object. No teamm
 - DQN may pick its snapshots and settings on the tuning years (the same years the baseline's grid search used). The test years are used once, at the end, for the chosen setup only. [D18]
 - The chosen setup from tuning round 1 (V2) is trained with 5 seeds in total, as D18 requires: 2 extra seeds were added with the identical code and settings, each seed's best snapshot is picked on the tuning years, and the final comparison is the average over all 5 seeds. [D18]
 - All training runs as batch jobs on the VALAR cluster, never on the login node, which is only used for tests, short smoke runs and evaluation. [D22]
-- The DQN-vs-baseline difference is reported as mean ± std across the 5 seeds, plus the paired per-year difference (DQN averaged over seeds minus the baseline, same year) and the number of years DQN is better. No formal significance test. [D27]
+- The DQN-vs-baseline difference is reported as mean ± std across the 5 seeds, plus the paired per-year difference (DQN averaged over seeds minus the baseline, same year) and the number of years DQN is better. The main text has no formal significance test; the paired t-tests, Wilcoxon tests and bootstrap CIs computed afterwards from the saved results go in an appendix only (`notes/report-material/statistics.md`). [D27]
 - The settled baseline stays the main comparison, and the report discusses its limits. A second baseline is shown next to it: an echelon order-up-to policy whose depot also counts store stock and shipments to the stores, tuned by the same grid search on the tuning years and evaluated once on the test years. [D28]
 - A fresh range of 50 holdout years (seeds 950000–950049), never used for anything else, is evaluated exactly once for both baselines and V2's 5 checkpoints. It is the headline result, and the 50 test years are a second result. The plan is in `notes/q29-plan.md`. [D29]
+- The supplementary demand-shift check (only the demand means change; lead times stay the same) is reported plainly in the limitations, with one sentence in the conclusion. The headline is unchanged. [D31]
 - Small implementation details are kept as implemented: average stock is measured after shipments leave, fill rates are pooled over years, the grid search maximizes undiscounted reward over 20 separate tuning years, the training seeds are 200000–200004, the observation scaling constants are the baseline's maxima on the tuning years rounded up to a multiple of 10, and tuning round 1 used seeds 200000–200002 for every variant. [D30]
 
 ### Setup

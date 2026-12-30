@@ -48,7 +48,7 @@ Headings, the facts that belong under each, and where each table and figure goes
 - **4.5 Protocol:**
   - seeds: tuning 100000–100019, training 200000–200004, test 900000–900049, holdout 950000–950049
   - selection only on the tuning years; the test years used once per policy family; the holdout years once (plan `notes/q29-plan.md`)
-  - metrics (D19); uncertainty reporting (D27)
+  - metrics (D19); uncertainty reporting (D27): seed spread, paired per-year difference and years better, with no formal significance test in the main text
 - **Deviations:** see `deviations.md`. Reward centering, observation scaling, checkpoint selection on the tuning years, VALAR, the echelon baseline and Acar's provisional decisions all go in the text.
 
 ## 5. Results
@@ -72,6 +72,7 @@ Headings, the facts that belong under each, and where each table and figure goes
   - Every V2 seed is better than both baselines on average, on both sets (per-seed rows in Tables 6–7)
   - The tuning-year gap (+487) matches the test (+494) and holdout (+429) gaps
   - **Figure 7:** `archive/report_figures/fig3_paired_differences.png`
+  - **Main text: the plain results tables only (D27).** No significance tests here; they are in Appendix E.
 - **5.5 What DQN does differently:**
   - **Figure 8:** `archive/report_figures/fig4_where_the_gain_comes_from.png`
   - V2 holds the least stock at the depot (1.5 vs 4.2) and a little more on the shelves (4.8 vs about 4.0)
@@ -95,11 +96,15 @@ Headings, the facts that belong under each, and where each table and figure goes
   - deliberate over-requesting, so the proportional split allocates (88% of days)
   - cross-store coordination: the Store B request rises when Store A is well stocked (16.8 vs 11.5 units)
   - Figures: `behaviour/fig_action_distributions.png`, `behaviour/fig_stock_weeks.png`
-- **Robustness (supplementary, `robustness.md`):** with no retraining, V2 loses under demand −20% (−4,238 vs settled) and loses to the echelon rule under +20% demand and Store B mean 15. Its edge is specific to the training demand.
-- **Statistics (supplementary, `statistics.md`):** bootstrap 95% CI for V2 − settled: test [+406, +582], holdout [+344, +510]. Paired t-test and Wilcoxon p < 1e-8 everywhere. For an appendix or footnote (D27 keeps option B in the main text).
+- **Robustness (supplementary, `robustness.md`; D31: stated plainly in the limitations, headline unchanged):**
+  - only the Poisson demand means change; lead times stay at 2 / 1 / 3 days; no retraining or retuning
+  - V2 loses to both baselines when both demand means drop 20% (−4,238 vs settled, −1,186 vs echelon)
+  - it loses to the echelon rule when both demand means rise 20% (−3,628) and when Store B's demand mean is 15 instead of 10 (−2,139), while still beating the settled rule in both
+  - its edge is specific to the training demand; full wording in `limitations.md`
 
 ## 7. Conclusion
 - DQN slightly but consistently beats two tuned order-up-to heuristics in this setting (+0.44% on the holdout years), and only with reward centering.
+- **One sentence on robustness (D31):** the edge holds only at the demand DQN was trained on; with shifted demand means (lead times unchanged) and no retraining, it loses to at least one baseline.
 - Future work:
   - finer-step or stronger heuristics
   - other demand, lead-time and cost settings
@@ -107,7 +112,8 @@ Headings, the facts that belong under each, and where each table and figure goes
   - more seeds
 
 ## Appendices
-- **A:** decision log D1–D30 with status (CLAUDE.md Section 3).
+- **A:** decision log D1–D31 with status (CLAUDE.md Section 3).
 - **B:** reproducibility: README "Reproducing the reported results", commits (`e7a1664` first run, `bc48e5c` tuning round, `86dc61d` final evaluations), job IDs and runtimes (`notes/tuning-round-1.md`), the `results-v1` / `results-v2` releases.
 - **C:** sanity checks and full per-seed tables.
 - **D:** LLM-use statement (raw material: `llm-use-log.md`).
+- **E: paired statistics (D27: appendix only).** From `statistics.md` and facts-sheet rows 51–60: bootstrap 95% CI for V2 − settled, test [+406, +582] and holdout [+344, +510]; paired t-test and Wilcoxon p < 1e-8 for every comparison; spread across the 5 seeds. Computed afterwards from the saved per-year results; nothing was re-evaluated.

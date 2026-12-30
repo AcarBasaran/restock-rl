@@ -45,6 +45,6 @@ In order. These are the figures and numbers to show, not slide text.
    - Numbers: V2 orders 30 on 86% of days; it asks for more than the depot holds on 88% of days; its Store B request rises from 11.5 to 16.8 units when Store A is well stocked.
 9. **But only at the trained demand** (supplementary).
    - Figure: none; use the table in `notes/report-material/robustness.md`.
-   - Numbers: at demand −20%, V2 − settled is −4,238 per year (0 of 50 years); at +20%, V2 − echelon is −3,628.
+   - Numbers (only the demand means change; lead times unchanged): with both demand means −20%, V2 − settled is −4,238 per year (0 of 50 years); with both +20%, V2 − echelon is −3,628; with Store B's demand mean at 15 instead of 10, V2 − echelon is −2,139.
 
 Optional backup figure: `archive/report_figures/fig2_tuning_round_curves.png` (all four variants).

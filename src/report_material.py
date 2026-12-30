@@ -26,6 +26,7 @@ import numpy as np  # noqa: E402
 from src.final_eval import METRICS, markdown, read_rows, rewards, saved_test_year_rows  # noqa: E402
 from src.evaluate import summarize  # noqa: E402
 from src.paired_stats import format_p, summarize_difference  # noqa: E402
+from src.supplementary import setting_title  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "archive"
@@ -327,10 +328,10 @@ def statistics(test, holdout) -> dict[str, Any]:
 
 
 def statistics_markdown(stats: dict[str, Any]) -> str:
-    L = ["# Paired statistics (supplementary)", "",
-         "From the **saved** per-year results only; nothing was re-evaluated. D27 (option B) keeps the main presentation as "
-         "the seed spread plus the paired per-year difference. These tests are supplementary and may go in an appendix or "
-         "a footnote. Each test treats the 50 years as independent pairs (same demand for both policies, V2 averaged over "
+    L = ["# Paired statistics (supplementary; appendix only)", "",
+         "From the **saved** per-year results only; nothing was re-evaluated. **These tests go in an appendix only (D27).** "
+         "The main text keeps the plain results table (seed spread, paired per-year difference, years better) with no "
+         "formal test. Each test treats the 50 years as independent pairs (same demand for both policies, V2 averaged over "
          "its 5 seeds). The bootstrap resamples years 10,000 times with a fixed RNG seed (0). Computed by "
          "`src/paired_stats.py` (numpy and the standard library; checked against textbook t-distribution values in "
          "`tests/test_paired_stats.py`).", "",
@@ -412,9 +413,9 @@ def facts(test_res, hold_res, summary, first, dec, extra, stats=None) -> list[tu
             for key, name in (("v2_minus_settled", "V2 − settled"), ("v2_minus_echelon", "V2 − echelon")):
                 d = stats[label][key]
                 t, w, b = d["t_test"], d["wilcoxon"], d["bootstrap_95"]
-                F.append((f"{title}: {name}: bootstrap 95% CI of the mean difference (supplementary)",
+                F.append((f"{title}: {name}: bootstrap 95% CI of the mean difference (appendix only, D27)",
                           f"[{b['low']:+,.1f}, {b['high']:+,.1f}]", srcs[label] + "; src/paired_stats.py"))
-                F.append((f"{title}: {name}: paired t-test / Wilcoxon signed-rank (supplementary)",
+                F.append((f"{title}: {name}: paired t-test / Wilcoxon signed-rank (appendix only, D27)",
                           f"t = {t['t']:.2f} (df {t['df']}), p = {format_p(t['p_two_sided'])}; "
                           f"W+ = {w['w_plus']:.0f}, z = {w['z']:.2f}, p = {format_p(w['p_two_sided'])}",
                           srcs[label] + "; src/paired_stats.py"))
@@ -446,10 +447,10 @@ def supplementary_facts() -> list[tuple[str, str, str]]:
                   "see table", "notes/report-material/behaviour/posthoc.md"))
     rob = ARCHIVE / "robustness" / "robustness.json"
     if rob.exists():
-        for r in load_json(rob)["settings"].values():
+        for name, r in load_json(rob)["settings"].items():
             m, p = r["comparison"]["metrics"], r["comparison"]["paired"]
-            F.append((f"Robustness (supplementary; trained/tuned on original demand only), {r['label']} "
-                      f"(A {r['demand_mean']['store_a']}, B {r['demand_mean']['store_b']}): reward settled / echelon / V2 ± seeds; "
+            F.append((f"Robustness (supplementary, reported in the limitations, D31; trained/tuned on original demand only; lead times "
+                      f"unchanged), {setting_title(name, r)}: reward settled / echelon / V2 ± seeds; "
                       "V2 − settled, V2 − echelon (years better)",
                       f"{m['settled']['mean_total_reward']['value']:,.0f} / {m['echelon']['mean_total_reward']['value']:,.0f} / "
                       f"{m['v2']['mean_total_reward']['value']:,.0f} ± {m['v2']['mean_total_reward']['std_over_seeds']:,.0f}; "

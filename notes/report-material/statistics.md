@@ -1,6 +1,6 @@
-# Paired statistics (supplementary)
+# Paired statistics (supplementary; appendix only)
 
-From the **saved** per-year results only; nothing was re-evaluated. D27 (option B) keeps the main presentation as the seed spread plus the paired per-year difference. These tests are supplementary and may go in an appendix or a footnote. Each test treats the 50 years as independent pairs (same demand for both policies, V2 averaged over its 5 seeds). The bootstrap resamples years 10,000 times with a fixed RNG seed (0). Computed by `src/paired_stats.py` (numpy and the standard library; checked against textbook t-distribution values in `tests/test_paired_stats.py`).
+From the **saved** per-year results only; nothing was re-evaluated. **These tests go in an appendix only (D27).** The main text keeps the plain results table (seed spread, paired per-year difference, years better) with no formal test. Each test treats the 50 years as independent pairs (same demand for both policies, V2 averaged over its 5 seeds). The bootstrap resamples years 10,000 times with a fixed RNG seed (0). Computed by `src/paired_stats.py` (numpy and the standard library; checked against textbook t-distribution values in `tests/test_paired_stats.py`).
 
 | Years | Comparison | Mean difference per year | Bootstrap 95% CI | Paired t-test | Wilcoxon signed-rank | Years better |
 |---|---|---|---|---|---|---|
