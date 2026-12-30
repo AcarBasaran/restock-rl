@@ -1,6 +1,56 @@
 # restock-rl
 DQN vs. a tuned order-up-to policy for inventory control in a depot + two-store chain with lost sales and different lead times.
 
+## Summary
+
+- **Question:** can DQN beat a simple, properly tuned order-up-to policy in a depot + two-store system where the stores differ in demand (Poisson 20 vs 10 per day) and delivery time (1 vs 3 days)?
+- **Setup:** a Gymnasium simulator (405 discrete actions, lost sales, 365-day years, γ = 0.99). The baselines are the settled order-up-to rule, tuned by a full grid search on 20 tuning years, and an echelon order-up-to rule tuned the same way. Against them: Stable-Baselines3 DQN with 5 training seeds, with checkpoints and variants selected only on the tuning years.
+- **Answer: yes, slightly.**
+  - The first, untuned DQN failed clearly. After one tuning round fixed in advance, reward centering made training stable.
+  - The selected variant (V2) beats both baselines on the fresh holdout years (the headline) and on the test years, by about 0.4–0.5% of profit, in 47–50 of 50 years.
+  - It wins by running the depot as a steady pass-through and letting the proportional split send stock to the stores, coordinating the two stores (`notes/report-material/behaviour/`).
+- **Caveat** (supplementary): the edge is specific to the demand DQN was trained on. Under demand shifted by ±20% with no retraining, it loses to at least one baseline (`notes/report-material/robustness.md`).
+
+## Final results
+
+True reward: undiscounted profit per 365-day year. Baselines show the mean over years; V2 shows the mean ± std over its 5 seeds. Paired differences use the same years.
+
+| 50 years | Settled baseline (60/24/32) | Echelon baseline (120/28/36) | V2 DQN (5 seeds) | V2 − settled, per year | V2 − echelon, per year |
+|---|---|---|---|---|---|
+| **Holdout years 950000–950049 (headline, D29)** | 96,423 | 96,166 | **96,852 ± 48** | **+429** (47 of 50 years; 95% CI [+344, +510]) | +686 (49 of 50) |
+| Test years 900000–900049 | 96,614 | 96,415 | 97,108 ± 72 | +494 (47 of 50; 95% CI [+406, +582]) | +693 (50 of 50) |
+| First, untuned DQN run (test years) | 96,614 | — | 67,764 ± 21,110 | −28,850 (0 of 50) | — |
+
+- **Test-year fill rate overall:** settled 94.6%, echelon 96.5%, V2 95.4%.
+- **Average end-of-day stock** at the depot / Store A / Store B: settled 4.2 / 4.0 / 3.8, echelon 2.4 / 5.9 / 5.8, V2 1.5 / 4.8 / 4.8.
+- **Sources:** every number the report quotes is in [`notes/report-material/facts-sheet.md`](notes/report-material/facts-sheet.md), with its source file. The tables are in [`notes/report-material/tables/`](notes/report-material/tables/) and the figures in [`archive/report_figures/`](archive/report_figures/).
+- **Releases:** [`results-v1`](https://github.com/AcarBasaran/restock-rl/releases/tag/results-v1) (the trained checkpoints and baseline targets) and [`results-v2`](https://github.com/AcarBasaran/restock-rl/releases/tag/results-v2) (the echelon targets, final evaluations and figures).
+
+## Repository map
+
+```
+configs/default.yaml        every number: demand, lead times, costs, actions, seed ranges, grid, DQN settings
+configs/tuning_round_1/     variants V0–V3 (each lists only its change)
+configs/echelon_exploration.yaml   echelon grid and tuned targets (D28)
+src/env.py                  Gymnasium environment (CLAUDE.md Section 2, D1–D7, D26)
+src/evaluate.py             same-demand evaluation and metrics; sanity policies
+src/baseline.py             settled order-up-to policy (D8–D11) and grid search (D12)
+src/echelon_baseline.py     echelon order-up-to policy (D28) and its grid search (tuning years only)
+src/train_dqn.py            SB3 DQN: scaling and reward-centering wrappers, training, checkpoint scoring
+src/compare.py              first-run evaluation and plots
+src/tuning.py               tuning round 1: summary, selection on the tuning years, one-time test evaluations
+src/final_eval.py           one-time echelon test-year and holdout evaluations; tuning-year re-scoring
+src/supplementary.py        supplementary behaviour analysis and demand-shift robustness check
+src/paired_stats.py         paired t-test, Wilcoxon signed-rank, bootstrap CI (numpy only)
+src/report_material.py      report tables, figures and facts sheet, from committed data only
+scripts/                    SLURM job scripts (training)
+tests/                      pytest suite
+notes/                      results records, decision log, plans, overnight reports; start at notes/README.md
+notes/report-material/      everything for the report and presentation
+archive/                    permanent, checksummed copies of all results (models are in the releases)
+```
+
+
 ## How to run
 
 **Setup** (once). Needs Python 3.12 or newer (D21), so that everyone installs the same pinned NumPy and gets identical random demand. On the VALAR login node the system `python3` is 3.6, so use the Anaconda module's Python (3.13):

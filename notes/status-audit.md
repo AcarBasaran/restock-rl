@@ -1,5 +1,7 @@
 # Project status audit (2026-12-30)
 
+> **Note (2026-12-31):** `notes/report-outline.md`, referenced below, was removed as superseded by `notes/report-material/outline.md`; it remains in the git history. This audit is a dated snapshot. The current state is in `notes/overnight-report-6.md`.
+
 A read-only check of the whole project against the proposal and the course requirements. No code, config or result was changed. Nothing was trained or regenerated, and the test years were not touched. Two things were done besides reading: the test suite was run, and `results/` was copied to a backup folder in the home directory.
 
 Sources: CLAUDE.md, README.md, every file in `notes/` on `main` and on the open PR branches, and GitHub PRs and issues as of 2026-12-30. PR and issue states are as they were before any of the merges planned for the same night.
