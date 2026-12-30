@@ -221,6 +221,7 @@ Do not create new top-level folders without asking.
   - Keep commits small with clear messages.
 - **Dependencies.** Ask before adding any package not already in `requirements.txt`.
 - **Large files.** Never commit trained models, logs, or `results/`.
+  Exception (decided by Acar, 2026-12-30): `archive/` (and `notes/data/`) may hold permanent copies of small, report-critical result files: summaries, per-year CSVs, run metadata, training monitor CSVs and plots, with absolute paths scrubbed and checksums in `archive/SHA256SUMS`. Trained models never go into git; they go to GitHub releases (`results-v1`, …).
 - **Reporting.** Results are always reported in true reward units, never scaled values.
 - **Reproducibility.** Demand must be reproducible, so both methods can be tested on the same demands (Section 2). Use seeded random number generators. Do not store demand data files unless asked.
 - Code and comments in English.
