@@ -424,3 +424,16 @@ not matter this round. It is still undefined.
 - Both tables are produced in `notes/report-material/`, in the same format.
 - **Suggested default:** follow D29: the holdout table is the headline, and the test-year table is the second result (and the one every earlier note quotes).
 
+## Logged on 2026-12-31 (night 6)
+
+## Q32 · D27 · Supplementary significance tests
+
+- D27 (option B) says the report shows the seed spread and the paired per-year difference, with no formal test.
+- On 2026-12-31 Acar asked for a paired t-test, a Wilcoxon signed-rank test and bootstrap 95% CIs. They were computed from the saved per-year results only (`notes/report-material/statistics.md`). Every p-value is below 1e-8, and the bootstrap CI for V2 − settled is [+344, +510] on the holdout years and [+406, +582] on the test years.
+- **Suggested default:** keep D27's presentation in the main text, and put the tests in an appendix or a footnote. D27 itself is unchanged.
+
+## Q33 · new · Robustness: DQN's edge is specific to the training demand
+
+- In the supplementary demand-shift check (`notes/report-material/robustness.md`; no retraining or retuning), V2 loses to the settled baseline when both means drop 20% (−4,238 per year, 0 of 50 years). It also loses to the echelon baseline when demand rises 20% (−3,628) and when the Store B mean is 15 (−2,139).
+- **Suggested default:** state it plainly in the report's limitations (it is already in `limitations.md`), and keep the headline as is. It's a statement about generalization, not about the trained setting.
+

@@ -39,7 +39,7 @@ from typing import Any
 import numpy as np
 
 from src.baseline import save_rows, tuned_policy
-from src.compare import GRID, REPLICATE, SURFACE, TEXT_PRIMARY, TEXT_SECONDARY, load_monitor, mean_std, rolling_mean
+from src.compare import GRID, SURFACE, TEXT_PRIMARY, TEXT_SECONDARY, load_monitor, mean_std, rolling_mean
 from src.evaluate import evaluate, seed_range
 from src.train_dqn import load_run_config
 

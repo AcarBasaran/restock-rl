@@ -1,6 +1,6 @@
 # Report outline: facts per section
 
-Headings, the facts that belong under each, and where each table and figure goes. **No prose**; the team writes the text. Every number is in `facts-sheet.md`, with its source. This replaces the facts in `notes/report-outline.md` (2026-11-28), which predates D27–D30, the echelon baseline and the holdout run.
+Headings, the facts that belong under each, and where each table and figure goes. **No prose**; the team writes the text. Every number is in `facts-sheet.md`, with its source. This replaces the old `notes/report-outline.md` (2026-11-28; removed, and in the git history), which predated D27–D30, the echelon baseline and the holdout run.
 
 ## 1. Introduction
 - Research question: can DQN beat a simple, properly tuned order-up-to policy in a depot + two-store system where the stores differ in demand level and delivery time?

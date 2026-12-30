@@ -224,7 +224,7 @@ def behaviour_figures(logs: dict[str, list[dict[str, Any]]], analysis: dict[str,
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    from src.report_material import POLICY_COLORS, POLICY_NAMES, SURFACE, TEXT, style
+    from src.report_material import POLICY_COLORS, POLICY_NAMES, style
     style()
     out_dir.mkdir(parents=True, exist_ok=True)
     files = {}
