@@ -90,6 +90,13 @@ Headings, the facts that belong under each, and where each table and figure goes
   - small tuning budget
   - lost scratch data
 - The proposal's fallback (fewer actions / distribution only) was not needed (D20).
+- **Why DQN wins (supplementary, `behaviour/findings.md`):**
+  - a steady depot pass-through: it orders 30 on 86% of days and ends the day with 1.5 units in the depot
+  - deliberate over-requesting, so the proportional split allocates (88% of days)
+  - cross-store coordination: the Store B request rises when Store A is well stocked (16.8 vs 11.5 units)
+  - Figures: `behaviour/fig_action_distributions.png`, `behaviour/fig_stock_weeks.png`
+- **Robustness (supplementary, `robustness.md`):** with no retraining, V2 loses under demand −20% (−4,238 vs settled) and loses to the echelon rule under +20% demand and Store B mean 15. Its edge is specific to the training demand.
+- **Statistics (supplementary, `statistics.md`):** bootstrap 95% CI for V2 − settled: test [+406, +582], holdout [+344, +510]. Paired t-test and Wilcoxon p < 1e-8 everywhere. For an appendix or footnote (D27 keeps option B in the main text).
 
 ## 7. Conclusion
 - DQN slightly but consistently beats two tuned order-up-to heuristics in this setting (+0.44% on the holdout years), and only with reward centering.

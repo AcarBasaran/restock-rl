@@ -31,6 +31,15 @@ Numbers are from `facts-sheet.md` unless a file is named.
 - Training optimizes discounted reward (γ = 0.99); the report metric is undiscounted 365-day profit. Both come from the proposal.
 - The learning curves are ε-greedy training reward, so they sit below the greedy scores.
 
+## Robustness to shifted demand (supplementary; `robustness.md`)
+- **DQN was trained only on the original demand** (Poisson 20 at Store A, 10 at Store B), and the baselines were tuned only on it. Under shifted demand, with no retraining or retuning, on fresh seeds 970000–970049, **DQN's advantage does not hold:**
+  - **Both means −20%:** V2 earns 65,190 against the settled rule's 69,428, so V2 − settled is −4,238 per year and V2 is better in 0 of 50 years; against the echelon rule, −1,186. Every policy over-supplies the lower demand, and V2 holds the most store stock (12.5 / 14.3 units, against 8.5 / 8.7 for the settled rule).
+  - **Both means +20%:** V2 still beats the settled rule (+444, 50 of 50) but loses clearly to the echelon rule (−3,628, 0 of 50).
+  - **Store B mean 15:** V2 beats the settled rule (+503, 50 of 50) and loses to the echelon rule (−2,139, 0 of 50).
+  - **On the original demand** (the same new seeds): V2 +550 vs settled and +694 vs echelon, in line with the headline.
+- This is consistent with the behaviour analysis: V2 learned a near-constant depot order (30 on 86% of days, about the original total mean demand of 30 per day), which doesn't adjust to a different demand level. An order-up-to rule reacts through its inventory position. The higher echelon target (120) pulls more stock through when demand is higher. V2's orders under shifted demand were not logged, so this link is an interpretation of the stock and lost-sales numbers, not a measurement.
+- **So the result is specific to the demand the policy was trained on.** A DQN would need retraining (or training over a range of demands) to keep its edge, while the order-up-to rules degrade more gracefully.
+
 ## Lost data
 - The cluster scratch folder was purged, some time between 2026-12-05 and 2026-12-28.
 - **Lost:**
