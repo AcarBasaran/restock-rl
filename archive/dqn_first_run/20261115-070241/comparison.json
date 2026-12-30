@@ -1,0 +1,118 @@
+{
+  "test_seeds": [
+    900000,
+    900049
+  ],
+  "training_seeds": [
+    200000,
+    200001,
+    200002,
+    200003,
+    200004
+  ],
+  "runs": [
+    "/scratch/$USER/restock-rl/runs/dqn/seed_index_0",
+    "/scratch/$USER/restock-rl/runs/dqn/seed_index_1",
+    "/scratch/$USER/restock-rl/runs/dqn/seed_index_2",
+    "/scratch/$USER/restock-rl/runs/dqn/seed_index_3",
+    "/scratch/$USER/restock-rl/runs/dqn/seed_index_4"
+  ],
+  "baseline": {
+    "n_years": 50,
+    "mean_total_reward": 96614.14,
+    "std_total_reward": 1156.3895080316643,
+    "mean_discounted_reward": 25638.794815994082,
+    "fill_rate_a": 0.9558284422404532,
+    "fill_rate_b": 0.9270177587932553,
+    "fill_rate": 0.9462270341207349,
+    "avg_stock_depot": 4.210356164383561,
+    "avg_stock_a": 3.9616986301369868,
+    "avg_stock_b": 3.814575342465753,
+    "mean_lost_a": 323.16,
+    "mean_lost_b": 266.88
+  },
+  "dqn_per_seed": {
+    "200000": {
+      "n_years": 50,
+      "mean_total_reward": 36361.92,
+      "std_total_reward": 55.31278038093357,
+      "mean_discounted_reward": 9874.178113966047,
+      "fill_rate_a": 0.3526616931063611,
+      "fill_rate_b": 0.3016971215112749,
+      "fill_rate": 0.33567731116943716,
+      "avg_stock_depot": 1.0145753424657533,
+      "avg_stock_a": 0.09994520547945207,
+      "avg_stock_b": 0.038356164383561646,
+      "mean_lost_a": 4735.94,
+      "mean_lost_b": 2553.54
+    },
+    "200001": {
+      "n_years": 50,
+      "mean_total_reward": 56036.58,
+      "std_total_reward": 646.0141557177793,
+      "mean_discounted_reward": 15110.291150063233,
+      "fill_rate_a": 0.4141104042908576,
+      "fill_rate_b": 0.9030185026170565,
+      "fill_rate": 0.577043234179061,
+      "avg_stock_depot": 1.021095890410959,
+      "avg_stock_a": 0.6809315068493151,
+      "avg_stock_b": 8.782794520547945,
+      "mean_lost_a": 4286.38,
+      "mean_lost_b": 354.64
+    },
+    "200002": {
+      "n_years": 50,
+      "mean_total_reward": 85432.92,
+      "std_total_reward": 516.9937764596003,
+      "mean_discounted_reward": 22755.792647882252,
+      "fill_rate_a": 0.8094838450414297,
+      "fill_rate_b": 0.863393477321578,
+      "fill_rate": 0.8274496937882765,
+      "avg_stock_depot": 2.770630136986302,
+      "avg_stock_a": 2.9715068493150687,
+      "avg_stock_b": 2.9876712328767123,
+      "mean_lost_a": 1393.82,
+      "mean_lost_b": 499.54
+    },
+    "200003": {
+      "n_years": 50,
+      "mean_total_reward": 77130.56,
+      "std_total_reward": 1933.5964076702,
+      "mean_discounted_reward": 20757.02726295953,
+      "fill_rate_a": 0.9404102230447703,
+      "fill_rate_b": 0.9959034998003709,
+      "fill_rate": 0.9589038349372995,
+      "avg_stock_depot": 2.034301369863014,
+      "avg_stock_a": 7.815287671232877,
+      "avg_stock_b": 29.644328767123284,
+      "mean_lost_a": 435.96,
+      "mean_lost_b": 14.98
+    },
+    "200004": {
+      "n_years": 50,
+      "mean_total_reward": 83859.26,
+      "std_total_reward": 1812.4445642190954,
+      "mean_discounted_reward": 22460.462114468977,
+      "fill_rate_a": 0.9500247402276101,
+      "fill_rate_b": 0.9911452151893195,
+      "fill_rate": 0.9637284922717994,
+      "avg_stock_depot": 12.150849315068495,
+      "avg_stock_a": 8.020164383561644,
+      "avg_stock_b": 15.888986301369863,
+      "mean_lost_a": 365.62,
+      "mean_lost_b": 32.38
+    }
+  },
+  "paired": {
+    "mean_difference_per_year": -28849.892000000003,
+    "std_difference": 688.7139131892197,
+    "years_dqn_better": 0,
+    "per_seed_mean_difference": [
+      -60252.22,
+      -40577.56,
+      -11181.22,
+      -19483.58,
+      -12754.88
+    ]
+  }
+}

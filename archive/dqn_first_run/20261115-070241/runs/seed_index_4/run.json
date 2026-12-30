@@ -1,0 +1,145 @@
+{
+  "seed": 200004,
+  "total_timesteps": 2000000,
+  "git_commit": "e7a16647f75041f3f2177108e383be7abd0b5e37",
+  "host": "ai04",
+  "slurm_job_id": "2022023",
+  "slurm_array_task_id": "4",
+  "versions": {
+    "python": "3.13.9",
+    "torch": "2.15.0+cpu",
+    "stable_baselines3": "2.9.2",
+    "numpy": "2.5.4",
+    "gymnasium": "1.4.0"
+  },
+  "config": {
+    "episode_length": 365,
+    "gamma": 0.99,
+    "demand_mean": {
+      "store_a": 20,
+      "store_b": 10
+    },
+    "lead_time": {
+      "depot": 2,
+      "store_a": 1,
+      "store_b": 3
+    },
+    "initial_stock_mean": {
+      "depot": 30,
+      "store_a": 20,
+      "store_b": 10
+    },
+    "price": 10,
+    "holding_cost": {
+      "depot": 1,
+      "store_a": 2,
+      "store_b": 2
+    },
+    "actions": {
+      "depot_order": [
+        0,
+        10,
+        20,
+        30,
+        40
+      ],
+      "ship_store_a": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32
+      ],
+      "ship_store_b": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32
+      ]
+    },
+    "seeds": {
+      "sanity": {
+        "start": 0,
+        "count": 5
+      },
+      "tuning": {
+        "start": 100000,
+        "count": 20
+      },
+      "test": {
+        "start": 900000,
+        "count": 50
+      },
+      "random_policy_offset": 7000000
+    },
+    "grid_search": {
+      "depot_target": {
+        "start": 30,
+        "stop": 200,
+        "step": 10
+      },
+      "store_a_target": {
+        "start": 20,
+        "stop": 80,
+        "step": 4
+      },
+      "store_b_target": {
+        "start": 20,
+        "stop": 80,
+        "step": 4
+      }
+    },
+    "baseline": {
+      "depot_target": 60,
+      "store_a_target": 24,
+      "store_b_target": 32
+    },
+    "dqn": {
+      "total_timesteps": 2000000,
+      "training_seeds": [
+        200000,
+        200001,
+        200002,
+        200003,
+        200004
+      ],
+      "reward_scale": 100,
+      "obs_scale": [
+        60,
+        30,
+        30,
+        40,
+        30,
+        30
+      ],
+      "net_arch": [
+        256,
+        256
+      ],
+      "learning_rate": 0.0001,
+      "buffer_size": 1000000,
+      "learning_starts": 100,
+      "batch_size": 32,
+      "tau": 1.0,
+      "train_freq": 4,
+      "gradient_steps": 1,
+      "target_update_interval": 10000,
+      "exploration_fraction": 0.1,
+      "exploration_initial_eps": 1.0,
+      "exploration_final_eps": 0.05,
+      "max_grad_norm": 10,
+      "torch_threads": 2
+    }
+  },
+  "train_seconds": 2364.0897929668427,
+  "steps_per_second": 845.9915549527736
+}

@@ -1,0 +1,22 @@
+{
+  "selected_on": "tuning",
+  "tuning_seeds": [
+    100000,
+    100019
+  ],
+  "best": {
+    "steps": 2000000,
+    "checkpoint": "dqn_2000000_steps.zip",
+    "mean_total_reward": 96185.0,
+    "std_total_reward": 801.8115673109762,
+    "mean_discounted_reward": 25536.67542891705,
+    "fill_rate_a": 0.9594319234331584,
+    "fill_rate_b": 0.9250225219076739,
+    "fill_rate": 0.9479218508152335,
+    "avg_stock_depot": 1.2909589041095888,
+    "avg_stock_a": 5.011780821917808,
+    "avg_stock_b": 4.781780821917809,
+    "mean_lost_a": 295.65,
+    "mean_lost_b": 274.65
+  }
+}

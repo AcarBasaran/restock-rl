@@ -1,0 +1,46 @@
+{
+  "best": {
+    "depot_target": 60,
+    "store_a_target": 24,
+    "store_b_target": 32,
+    "n_years": 20,
+    "mean_total_reward": 96524.7,
+    "std_total_reward": 921.2339036657074,
+    "mean_discounted_reward": 25606.652596140528,
+    "fill_rate_a": 0.9574491441116942,
+    "fill_rate_b": 0.9266604788294068,
+    "fill_rate": 0.9471502212157047,
+    "avg_stock_depot": 4.221095890410959,
+    "avg_stock_a": 4.004383561643836,
+    "avg_stock_b": 3.7430136986301377,
+    "mean_lost_a": 310.1,
+    "mean_lost_b": 268.65
+  },
+  "edges": {
+    "depot_target": null,
+    "store_a_target": null,
+    "store_b_target": null
+  },
+  "tuning_seeds": [
+    100000,
+    100019
+  ],
+  "grid": {
+    "depot_target": {
+      "start": 30,
+      "stop": 200,
+      "step": 10
+    },
+    "store_a_target": {
+      "start": 20,
+      "stop": 80,
+      "step": 4
+    },
+    "store_b_target": {
+      "start": 20,
+      "stop": 80,
+      "step": 4
+    }
+  },
+  "mode": "full"
+}
