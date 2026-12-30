@@ -6,25 +6,26 @@ The table below shows what is still open and where each item is being answered.
 Each item names the related decision ID, or "new" if it is not in CLAUDE.md yet
 (I propose adding those to Section 3).
 
-## Where each item is being answered (as of 2026-12-05)
+## Where each item is being answered (as of 2026-12-30)
 
-Only what is written in CLAUDE.md counts as decided. Votes on GitHub are input to that.
+Only what is written in CLAUDE.md counts as decided. Votes on GitHub are input to that. No teammate has replied in any issue since 2026-11-30.
 
 | Item | GitHub | Replies so far | Note |
 |---|---|---|---|
 | D13–D17 (DQN setup) | #3 | 1 of 3 (A, A, B, A, A) | D15 vote B (500k first) differs from the provisional 2M; data reply posted in #3: every V2 seed's best checkpoint came after 500k steps. |
-| D18–D20 (evaluation, scope reduction) | #4 | 1 of 3 (B, B, C) | D19 B (lost sales per store) was merged in PR #7. The CLAUDE.md/README text is in PR #14: one teammate approved it, and it is not merged yet. #16 proposes closing D20's "which reduction" as not needed. |
+| D18–D20 (evaluation, scope reduction) | #4 | 1 of 3 (B, B, C) | D19 B (lost sales per store) is recorded in CLAUDE.md and the README (PR #14, merged 2026-12-30). #16 proposes closing D20's "which reduction" as not needed. |
 | D24, D25 (workflow) | #5 | 1 of 3 (A with names later, B) | The code is done, so #18 now asks who writes which part of the report. |
-| Decisions behind the final result: D16 tuning round (Q20), D18 selection and 5 seeds (Q21, Q26), D26 (Q1), D20 reduction | #16 | new | Made after #3–#5 were opened, so the team was never asked about them. A = keep. |
+| Decisions behind the final result: D16 tuning round (Q20), D18 selection and 5 seeds (Q21, Q26), D26 (Q1), D20 reduction | #16 | no replies | Made after #3–#5 were opened, so the team was never asked about them. A = keep. |
 | Q27 (how to report the gap) | #8 | no votes | The holdout question asked there is now Q29 in #17. |
-| Q28 (baseline strength) | #9 | no votes | Exploratory data on the tuning years is posted in #9. The code is in PR #13, which is not to be merged before Q28 is decided. |
-| Q29 (fresh holdout years) | #17 | new | Raised in #8. |
-| Final report: parts and course requirements (D24) | #18 | new | Outline: `notes/report-outline.md`. |
+| Q28 (baseline strength) | #9 | no votes | Exploratory data on the tuning years is posted in #9. The code is merged as an exploration (PR #13, 2026-12-30); the settled baseline is unchanged. |
+| Q29 (fresh holdout years) | #17 | no votes | Raised in #8. |
+| Final report: parts and course requirements (D24) | #18 | no replies | Outline: `notes/report-outline.md`. Status audit: `notes/status-audit.md`. |
 | Q2, Q3, Q6, Q7, Q12, Q13, Q22 (implemented details) | #10 | no votes | Option A is always "keep what is implemented". |
 | D23 / Q17 (logging) | — | — | Acar decides directly. In practice the code logs CSV only (SB3 Monitor and `checkpoint_scores.csv`); TensorBoard is not used. |
 | Q10, Q16, Q25 (stale CLAUDE.md wording) | — | — | Acar approves; Q16 and Q25 touch Section 2. |
-| Q14, Q15, Q23 (cluster account, quota, shared slots) | — | — | Acar's infrastructure questions. |
+| Q14, Q15, Q23 (cluster account, quota, shared slots) | — | — | Acar's infrastructure questions. Q15: `/home` is still over its hard quota (`notes/overnight-report-4.md`). |
 | Q24 ("clearly below") | — | — | Did not matter: tuned DQN is above the baseline. |
+| Results storage | — | — | Scratch was purged; report-critical files are now in `archive/` and the `results-v1` release (PR #20, 2026-12-30). |
 
 ## Q1 · new · How does one environment step map onto the day, and what happens on the first day?
 
