@@ -1,0 +1,137 @@
+{
+  "evaluated_at": "2026-11-15T12:55:46",
+  "variant": "v2",
+  "selected_on": "tuning",
+  "test_seeds": [
+    900000,
+    900049
+  ],
+  "new_checkpoints": [
+    {
+      "seed": 200003,
+      "checkpoint": "/scratch/$USER/restock-rl/runs/tuning1_v2_extra/seed_index_3/checkpoints/dqn_1400000_steps.zip",
+      "tuning_reward": 96941.6,
+      "test_reward": 97028.88
+    },
+    {
+      "seed": 200004,
+      "checkpoint": "/scratch/$USER/restock-rl/runs/tuning1_v2_extra/seed_index_4/checkpoints/dqn_700000_steps.zip",
+      "tuning_reward": 97035.3,
+      "test_reward": 97128.6
+    }
+  ],
+  "all_seeds": [
+    200000,
+    200001,
+    200002,
+    200003,
+    200004
+  ],
+  "dqn_test_per_seed": {
+    "200000": {
+      "n_years": 50,
+      "mean_total_reward": 97036.3,
+      "std_total_reward": 1148.1555261570174,
+      "mean_discounted_reward": 25774.344018842476,
+      "fill_rate_a": 0.9596747958589507,
+      "fill_rate_b": 0.9266458468926214,
+      "fill_rate": 0.9486676144648586,
+      "avg_stock_depot": 1.0586849315068492,
+      "avg_stock_a": 4.536712328767123,
+      "avg_stock_b": 4.603945205479452,
+      "mean_lost_a": 295.02,
+      "mean_lost_b": 268.24
+    },
+    "200001": {
+      "n_years": 50,
+      "mean_total_reward": 97181.48,
+      "std_total_reward": 1279.0663086958457,
+      "mean_discounted_reward": 25809.576912624983,
+      "fill_rate_a": 0.9669301068067063,
+      "fill_rate_b": 0.9343630188307747,
+      "fill_rate": 0.9560768445610965,
+      "avg_stock_depot": 1.560657534246575,
+      "avg_stock_a": 5.136821917808219,
+      "avg_stock_b": 4.667671232876712,
+      "mean_lost_a": 241.94,
+      "mean_lost_b": 240.02
+    },
+    "200002": {
+      "n_years": 50,
+      "mean_total_reward": 97166.1,
+      "std_total_reward": 1153.404052430572,
+      "mean_discounted_reward": 25806.721323533406,
+      "fill_rate_a": 0.9582341218312689,
+      "fill_rate_b": 0.9280952094465623,
+      "fill_rate": 0.9481900699912511,
+      "avg_stock_depot": 1.365095890410959,
+      "avg_stock_a": 4.32482191780822,
+      "avg_stock_b": 4.413041095890411,
+      "mean_lost_a": 305.56,
+      "mean_lost_b": 262.94
+    },
+    "200003": {
+      "n_years": 50,
+      "mean_total_reward": 97028.88,
+      "std_total_reward": 1262.0063494778656,
+      "mean_discounted_reward": 25766.47245488589,
+      "fill_rate_a": 0.9719218919576491,
+      "fill_rate_b": 0.9280897401539059,
+      "fill_rate": 0.9573144502770488,
+      "avg_stock_depot": 1.5363287671232877,
+      "avg_stock_a": 5.24509589041096,
+      "avg_stock_b": 4.966630136986301,
+      "mean_lost_a": 205.42,
+      "mean_lost_b": 262.96
+    },
+    "200004": {
+      "n_years": 50,
+      "mean_total_reward": 97128.6,
+      "std_total_reward": 1287.8884791370244,
+      "mean_discounted_reward": 25797.640244189413,
+      "fill_rate_a": 0.9677556923026455,
+      "fill_rate_b": 0.9411504110173431,
+      "fill_rate": 0.958889253426655,
+      "avg_stock_depot": 1.794958904109589,
+      "avg_stock_a": 4.884054794520548,
+      "avg_stock_b": 5.298465753424657,
+      "mean_lost_a": 235.9,
+      "mean_lost_b": 215.2
+    }
+  },
+  "baseline_test": {
+    "n_years": 50,
+    "mean_total_reward": 96614.14,
+    "std_total_reward": 1156.3895080316643,
+    "mean_discounted_reward": 25638.794815994082,
+    "fill_rate_a": 0.9558284422404532,
+    "fill_rate_b": 0.9270177587932553,
+    "fill_rate": 0.9462270341207349,
+    "avg_stock_depot": 4.210356164383561,
+    "avg_stock_a": 3.9616986301369868,
+    "avg_stock_b": 3.814575342465753,
+    "mean_lost_a": 323.16,
+    "mean_lost_b": 266.88
+  },
+  "paired_all_seeds": {
+    "mean_difference_per_year": 494.1320000000004,
+    "std_difference": 315.8650231232537,
+    "years_dqn_better": 47,
+    "per_seed_years_better": {
+      "200000": 44,
+      "200001": 49,
+      "200002": 47,
+      "200003": 44,
+      "200004": 46
+    },
+    "per_seed_mean_difference": {
+      "200000": 422.16,
+      "200001": 567.34,
+      "200002": 551.96,
+      "200003": 414.74,
+      "200004": 514.46
+    }
+  },
+  "results_dir": "/home/$USER/restock-rl/results/tuning1/20261115-125536_test_extra_seeds",
+  "first_test_results_dir": "/home/$USER/restock-rl/results/tuning1/20261115-114254_test"
+}

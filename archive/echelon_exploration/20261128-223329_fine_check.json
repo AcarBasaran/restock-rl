@@ -1,0 +1,118 @@
+{
+  "settled": {
+    "center": [
+      60,
+      24,
+      32
+    ],
+    "best": {
+      "depot_target": 59,
+      "store_a_target": 26,
+      "store_b_target": 33,
+      "n_years": 20,
+      "mean_total_reward": 96852.1,
+      "std_total_reward": 919.2162508297347,
+      "mean_discounted_reward": 25712.271996479652,
+      "fill_rate_a": 0.9660663442077458,
+      "fill_rate_b": 0.9318063934918511,
+      "fill_rate": 0.9546062634407375,
+      "avg_stock_depot": 3.0621917808219186,
+      "avg_stock_a": 5.016164383561644,
+      "avg_stock_b": 3.980684931506848,
+      "mean_lost_a": 247.3,
+      "mean_lost_b": 249.8
+    },
+    "history": [
+      {
+        "round": 1,
+        "ranges": {
+          "depot_target": [
+            50,
+            70,
+            1
+          ],
+          "store_a_target": [
+            20,
+            28,
+            1
+          ],
+          "store_b_target": [
+            28,
+            36,
+            1
+          ]
+        },
+        "new_candidates": 1701,
+        "best": {
+          "depot_target": 59,
+          "store_a_target": 26,
+          "store_b_target": 33
+        },
+        "edges": {
+          "depot_target": null,
+          "store_a_target": null,
+          "store_b_target": null
+        }
+      }
+    ],
+    "n_candidates": 1701
+  },
+  "echelon": {
+    "center": [
+      120,
+      28,
+      36
+    ],
+    "best": {
+      "depot_target": 117,
+      "store_a_target": 26,
+      "store_b_target": 33,
+      "n_years": 20,
+      "mean_total_reward": 96692.5,
+      "std_total_reward": 851.5747332535116,
+      "mean_discounted_reward": 25639.854050658454,
+      "fill_rate_a": 0.967905046139069,
+      "fill_rate_b": 0.9323250798503999,
+      "fill_rate": 0.9560034152600027,
+      "avg_stock_depot": 3.314246575342466,
+      "avg_stock_a": 5.208356164383562,
+      "avg_stock_b": 4.09068493150685,
+      "mean_lost_a": 233.9,
+      "mean_lost_b": 247.9
+    },
+    "history": [
+      {
+        "round": 1,
+        "ranges": {
+          "depot_target": [
+            110,
+            130,
+            1
+          ],
+          "store_a_target": [
+            24,
+            32,
+            1
+          ],
+          "store_b_target": [
+            32,
+            40,
+            1
+          ]
+        },
+        "new_candidates": 1701,
+        "best": {
+          "depot_target": 117,
+          "store_a_target": 26,
+          "store_b_target": 33
+        },
+        "edges": {
+          "depot_target": null,
+          "store_a_target": null,
+          "store_b_target": null
+        }
+      }
+    ],
+    "n_candidates": 1701
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "evaluated_at": "2026-11-15T11:43:06",
+  "selected_variant": "v2",
+  "selected_on": "tuning",
+  "test_seeds": [
+    900000,
+    900049
+  ],
+  "checkpoints": [
+    {
+      "seed": 200000,
+      "checkpoint": "/scratch/$USER/restock-rl/runs/tuning1/v2/seed_index_0/checkpoints/dqn_600000_steps.zip",
+      "tuning_reward": 97002.0,
+      "test_reward": 97036.3
+    },
+    {
+      "seed": 200001,
+      "checkpoint": "/scratch/$USER/restock-rl/runs/tuning1/v2/seed_index_1/checkpoints/dqn_1000000_steps.zip",
+      "tuning_reward": 97061.05,
+      "test_reward": 97181.48
+    },
+    {
+      "seed": 200002,
+      "checkpoint": "/scratch/$USER/restock-rl/runs/tuning1/v2/seed_index_2/checkpoints/dqn_900000_steps.zip",
+      "tuning_reward": 97017.4,
+      "test_reward": 97166.1
+    }
+  ],
+  "baseline_test": {
+    "n_years": 50,
+    "mean_total_reward": 96614.14,
+    "std_total_reward": 1156.3895080316643,
+    "mean_discounted_reward": 25638.794815994082,
+    "fill_rate_a": 0.9558284422404532,
+    "fill_rate_b": 0.9270177587932553,
+    "fill_rate": 0.9462270341207349,
+    "avg_stock_depot": 4.210356164383561,
+    "avg_stock_a": 3.9616986301369868,
+    "avg_stock_b": 3.814575342465753,
+    "mean_lost_a": 323.16,
+    "mean_lost_b": 266.88
+  },
+  "dqn_test": [
+    {
+      "n_years": 50,
+      "mean_total_reward": 97036.3,
+      "std_total_reward": 1148.1555261570174,
+      "mean_discounted_reward": 25774.344018842476,
+      "fill_rate_a": 0.9596747958589507,
+      "fill_rate_b": 0.9266458468926214,
+      "fill_rate": 0.9486676144648586,
+      "avg_stock_depot": 1.0586849315068492,
+      "avg_stock_a": 4.536712328767123,
+      "avg_stock_b": 4.603945205479452,
+      "mean_lost_a": 295.02,
+      "mean_lost_b": 268.24
+    },
+    {
+      "n_years": 50,
+      "mean_total_reward": 97181.48,
+      "std_total_reward": 1279.0663086958457,
+      "mean_discounted_reward": 25809.576912624983,
+      "fill_rate_a": 0.9669301068067063,
+      "fill_rate_b": 0.9343630188307747,
+      "fill_rate": 0.9560768445610965,
+      "avg_stock_depot": 1.560657534246575,
+      "avg_stock_a": 5.136821917808219,
+      "avg_stock_b": 4.667671232876712,
+      "mean_lost_a": 241.94,
+      "mean_lost_b": 240.02
+    },
+    {
+      "n_years": 50,
+      "mean_total_reward": 97166.1,
+      "std_total_reward": 1153.404052430572,
+      "mean_discounted_reward": 25806.721323533406,
+      "fill_rate_a": 0.9582341218312689,
+      "fill_rate_b": 0.9280952094465623,
+      "fill_rate": 0.9481900699912511,
+      "avg_stock_depot": 1.365095890410959,
+      "avg_stock_a": 4.32482191780822,
+      "avg_stock_b": 4.413041095890411,
+      "mean_lost_a": 305.56,
+      "mean_lost_b": 262.94
+    }
+  ],
+  "paired": {
+    "mean_difference_per_year": 513.8200000000006,
+    "std_difference": 317.40511971717706,
+    "years_dqn_better": 49,
+    "per_seed_years_better": [
+      44,
+      49,
+      47
+    ]
+  },
+  "results_dir": "/home/$USER/restock-rl/results/tuning1/20261115-114254_test"
+}

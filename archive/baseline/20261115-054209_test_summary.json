@@ -1,0 +1,25 @@
+{
+  "targets": [
+    60,
+    24,
+    32
+  ],
+  "seeds": [
+    900000,
+    900049
+  ],
+  "summary": {
+    "n_years": 50,
+    "mean_total_reward": 96614.14,
+    "std_total_reward": 1156.3895080316643,
+    "mean_discounted_reward": 25638.794815994082,
+    "fill_rate_a": 0.9558284422404532,
+    "fill_rate_b": 0.9270177587932553,
+    "fill_rate": 0.9462270341207349,
+    "avg_stock_depot": 4.210356164383561,
+    "avg_stock_a": 3.9616986301369868,
+    "avg_stock_b": 3.814575342465753,
+    "mean_lost_a": 323.16,
+    "mean_lost_b": 266.88
+  }
+}

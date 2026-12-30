@@ -1,0 +1,43 @@
+{
+  "targets": [
+    60,
+    24,
+    32
+  ],
+  "seeds": [
+    100000,
+    100019
+  ],
+  "ranges": {
+    "depot_stock": {
+      "min": 0.0,
+      "p99": 45.0,
+      "max": 53.0
+    },
+    "store_a_stock": {
+      "min": 0.0,
+      "p99": 14.0,
+      "max": 28.0
+    },
+    "store_b_stock": {
+      "min": 0.0,
+      "p99": 14.0,
+      "max": 21.0
+    },
+    "depot_arriving_next_day": {
+      "min": 0.0,
+      "p99": 40.0,
+      "max": 40.0
+    },
+    "store_b_arriving_in_1_day": {
+      "min": 0.0,
+      "p99": 16.0,
+      "max": 28.0
+    },
+    "store_b_arriving_in_2_days": {
+      "min": 0.0,
+      "p99": 16.0,
+      "max": 28.0
+    }
+  }
+}
