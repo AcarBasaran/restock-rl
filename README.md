@@ -124,7 +124,7 @@ These decisions were made during planning and are not in the proposal. If you di
 
 ### DQN and evaluation
 
-These were decided by Acar as provisional choices; the team can object.
+These were decided by Acar as provisional choices; the team can object. No teammate replied after 30 November, so on 30 December the remaining open items were closed with their suggested defaults ("no team objection").
 
 - The learning method is Stable-Baselines3's DQN, trained directly on the Gymnasium environment. [D13]
 - Both methods are tested on the same 50 test years (seeds from the test range in the config), DQN with 5 training seeds, and every day of the year counts (no warm-up exclusion). [D18]
@@ -134,13 +134,19 @@ These were decided by Acar as provisional choices; the team can object.
 - Each training seed gets 2 million steps (about 5,500 simulated years) in the first run. [D15]
 - DQN uses Stable-Baselines3's default settings with a two-layer network of 256 units each and a discount factor of 0.99, and each observation value is divided by a fixed constant from the config (chosen from the stock levels seen in baseline runs) without changing the simulation itself. [D16]
 - Rewards are divided by 100 during training only, and every reported number is in true reward units. [D17]
-- Because the first DQN run fell well short of the baseline, one focused tuning round comes first. If the best tuned DQN is still clearly below the baseline on the tuning years, the next step is to shrink the problem (which way is decided then, not now). [D20]
+- Because the first DQN run fell well short of the baseline, one focused tuning round came first, with a plan to shrink the problem if tuned DQN stayed clearly below the baseline. It didn't: tuned DQN is above the baseline, so no reduction was used, and the report says the fallback was not triggered. [D20]
 - Tuning round 1 is a fixed set of four variants decided in advance, each trained with 3 seeds for 2 million steps. V0 is the current setup. V1 adds reward centering: a fixed number, the baseline's average daily reward, is subtracted from every training reward before the /100 scaling. V2 is V1 plus a lower learning rate (5e-5), less frequent target updates (every 20,000 steps) and bigger batches (128). V3 is V2 plus slower exploration decay (over 30% of training instead of 10%). Every 100,000 steps a snapshot is saved and scored on the tuning years, and the best snapshot per seed is kept. [D16]
 - DQN may pick its snapshots and settings on the tuning years (the same years the baseline's grid search used). The test years are used once, at the end, for the chosen setup only. [D18]
 - The chosen setup from tuning round 1 (V2) is trained with 5 seeds in total, as D18 requires: 2 extra seeds were added with the identical code and settings, each seed's best snapshot is picked on the tuning years, and the final comparison is the average over all 5 seeds. [D18]
 - All training runs as batch jobs on the VALAR cluster, never on the login node, which is only used for tests, short smoke runs and evaluation. [D22]
+- The DQN-vs-baseline difference is reported as mean ± std across the 5 seeds, plus the paired per-year difference (DQN averaged over seeds minus the baseline, same year) and the number of years DQN is better. No formal significance test. [D27]
+- The settled baseline stays the main comparison, and the report discusses its limits. A second baseline is shown next to it: an echelon order-up-to policy whose depot also counts store stock and shipments to the stores, tuned by the same grid search on the tuning years and evaluated once on the test years. [D28]
+- A fresh range of 50 holdout years (seeds 950000–950049), never used for anything else, is evaluated exactly once for both baselines and V2's 5 checkpoints. It is the headline result, and the 50 test years are a second result. The plan is in `notes/q29-plan.md`. [D29]
+- Small implementation details are kept as implemented: average stock is measured after shipments leave, fill rates are pooled over years, the grid search maximizes undiscounted reward over 20 separate tuning years, the training seeds are 200000–200004, the observation scaling constants are the baseline's maxima on the tuning years rounded up to a multiple of 10, and tuning round 1 used seeds 200000–200002 for every variant. [D30]
 
 ### Setup
 
 - The repository follows the layout and conventions proposed in CLAUDE.md Sections 5–6 (`configs/`, `src/`, `tests/`, one config file for all numbers, environment tests first, one feature branch per task) as a starting point that teammates can still object to. [D25]
+- Logging is CSV only: SB3's Monitor CSV, the per-checkpoint tuning scores and a `run.json` per run. TensorBoard is installed but was never used. [D23]
+- Module ownership was never assigned: Acar implemented the code, and teammates reviewed through pull requests and issue votes. [D24]
 - Code runs in a Python virtual environment in `.venv` with packages from `requirements.txt`, built from Python 3.12 or newer so every teammate can install the pinned NumPy and gets identical random draws (on the VALAR login node: the `anaconda3/2025.06` module's Python 3.13.9, since the system `python3` is 3.6). [D21]
