@@ -107,6 +107,30 @@ sbatch --job-name=restock-v2-seeds34 --cpus-per-task=2 --mem=4G \
 
 All numbers (demand, delivery times, costs, action grids, seed ranges, grid ranges, DQN hyperparameters) are in `configs/default.yaml`.
 
+## Reproducing the reported results
+
+Everything below uses the tuning years only. The test years and the holdout years were used once, and their results are committed in `notes/data/test-years/` and `archive/`. Don't re-run those evaluations: `src.final_eval` refuses, and `src.tuning test` would be a second use of the test years.
+
+1. **Set up and run the tests** as in "How to run" above.
+2. **Baseline targets.** Re-run the D12 grid search on the 20 tuning years. It takes about 3 minutes on 4 cores; on VALAR, submit it as a SLURM job (D22):
+   ```bash
+   .venv/bin/python -m src.baseline grid-search --workers 4
+   ```
+   The new `results/grid_search/<time>_best.json` should show depot 60, Store A 24, Store B 32, with a mean reward of 96,524.7, the same as `archive/grid_search/20261115-052007_best.json`.
+3. **The trained DQN models.** Download V2's 5 selected checkpoints from the release; no GitHub login is needed. Check them and re-score them on the tuning years:
+   ```bash
+   mkdir -p release-assets
+   for f in dqn_v2_seed200000_600000_steps.zip dqn_v2_seed200001_1000000_steps.zip dqn_v2_seed200002_900000_steps.zip \
+            dqn_v2_seed200003_1400000_steps.zip dqn_v2_seed200004_700000_steps.zip SHA256SUMS.txt; do
+     curl -sSL -o release-assets/$f https://github.com/AcarBasaran/restock-rl/releases/download/results-v1/$f
+   done
+   (cd release-assets && grep zip SHA256SUMS.txt | sha256sum -c)
+   .venv/bin/python -m src.final_eval score-tuning release-assets/dqn_v2_*.zip
+   ```
+   Every line should say `match`: 97,002.00 / 97,061.05 / 97,017.40 / 96,941.60 / 97,035.30, the archived tuning-year scores. `release-assets/` is gitignored.
+4. **Tables and figures** come from the committed data only; see `notes/report-material/`.
+5. **Retraining from scratch** uses the tuning-round and extra-seed commands above. Training is bit-identical only on the same node type as the original runs (recorded as `host` in each archived `run.json`). On other hardware, expect small differences in the learned policies.
+
 ## Design decisions beyond the proposal
 
 These decisions were made during planning and are not in the proposal. If you disagree, comment on the related GitHub issue.
