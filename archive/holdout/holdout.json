@@ -1,0 +1,443 @@
+{
+  "evaluated_at": "2026-12-30T04:07:19",
+  "git_commit": "86dc61d89767d65a845ca06c0c2e1625296631da",
+  "plan": "notes/q29-plan.md",
+  "holdout_seeds": [
+    950000,
+    950049
+  ],
+  "settled_targets": [
+    60,
+    24,
+    32
+  ],
+  "echelon_targets": [
+    120,
+    28,
+    36
+  ],
+  "checkpoints": {
+    "200000": {
+      "file": "dqn_v2_seed200000_600000_steps.zip",
+      "sha256": "6bf6241a03faf6741f957d287a1cc2cb854b8f36c7048859eb97beac7559818d"
+    },
+    "200001": {
+      "file": "dqn_v2_seed200001_1000000_steps.zip",
+      "sha256": "94a1df4401b6192a7a18d4682889521569fff3ea55cd173fae529613fc89bb65"
+    },
+    "200002": {
+      "file": "dqn_v2_seed200002_900000_steps.zip",
+      "sha256": "45712efe4fefda954767dbc5bc00858018db3601cf82b9f1bf279dcfb506c0f2"
+    },
+    "200003": {
+      "file": "dqn_v2_seed200003_1400000_steps.zip",
+      "sha256": "8cec422ac87ef5716a756e85bc8c16d9c8f0ee9ecf02aaed4ccf715a385e21e4"
+    },
+    "200004": {
+      "file": "dqn_v2_seed200004_700000_steps.zip",
+      "sha256": "e5e1006451fdf38c3f0678a95f04f13cb373a9a88f914bf9c2de73a98354e98c"
+    }
+  },
+  "summaries": {
+    "settled": {
+      "n_years": 50,
+      "mean_total_reward": 96423.0,
+      "std_total_reward": 1067.2878463370487,
+      "mean_discounted_reward": 25607.1490053788,
+      "fill_rate_a": 0.9565163873890138,
+      "fill_rate_b": 0.9287630713743773,
+      "fill_rate": 0.9472959347692668,
+      "avg_stock_depot": 4.235287671232877,
+      "avg_stock_a": 3.970191780821918,
+      "avg_stock_b": 3.9129863013698634,
+      "mean_lost_a": 317.94,
+      "mean_lost_b": 259.14
+    },
+    "echelon": {
+      "n_years": 50,
+      "mean_total_reward": 96165.9,
+      "std_total_reward": 1221.0467949715132,
+      "mean_discounted_reward": 25552.304521923583,
+      "fill_rate_a": 0.968095058344685,
+      "fill_rate_b": 0.9604092673432809,
+      "fill_rate": 0.9655416167402169,
+      "avg_stock_depot": 2.3998356164383567,
+      "avg_stock_a": 5.940164383561645,
+      "avg_stock_b": 5.949643835616438,
+      "mean_lost_a": 233.28,
+      "mean_lost_b": 144.02
+    },
+    "v2": {
+      "200000": {
+        "n_years": 50,
+        "mean_total_reward": 96853.66,
+        "std_total_reward": 1078.6825602160654,
+        "mean_discounted_reward": 25745.34418403455,
+        "fill_rate_a": 0.9602555896560591,
+        "fill_rate_b": 0.929439319133963,
+        "fill_rate": 0.9500175351433497,
+        "avg_stock_depot": 1.0415890410958903,
+        "avg_stock_a": 4.581315068493151,
+        "avg_stock_b": 4.716986301369863,
+        "mean_lost_a": 290.6,
+        "mean_lost_b": 256.68
+      },
+      "200001": {
+        "n_years": 50,
+        "mean_total_reward": 96908.64,
+        "std_total_reward": 1170.382472981044,
+        "mean_discounted_reward": 25787.404037946064,
+        "fill_rate_a": 0.967033748557111,
+        "fill_rate_b": 0.936471196243801,
+        "fill_rate": 0.9568799865563901,
+        "avg_stock_depot": 1.5863013698630135,
+        "avg_stock_a": 5.173095890410959,
+        "avg_stock_b": 4.806849315068493,
+        "mean_lost_a": 241.04,
+        "mean_lost_b": 231.1
+      },
+      "200002": {
+        "n_years": 50,
+        "mean_total_reward": 96879.58,
+        "std_total_reward": 1140.6956898028036,
+        "mean_discounted_reward": 25766.873847229726,
+        "fill_rate_a": 0.9585542115945359,
+        "fill_rate_b": 0.930962251080347,
+        "fill_rate": 0.9493873659292165,
+        "avg_stock_depot": 1.3941369863013697,
+        "avg_stock_a": 4.416328767123288,
+        "avg_stock_b": 4.575671232876712,
+        "mean_lost_a": 303.04,
+        "mean_lost_b": 251.14
+      },
+      "200003": {
+        "n_years": 50,
+        "mean_total_reward": 96783.0,
+        "std_total_reward": 1172.4888407284109,
+        "mean_discounted_reward": 25752.621503611215,
+        "fill_rate_a": 0.9716099631823976,
+        "fill_rate_b": 0.930819304399459,
+        "fill_rate": 0.9580581290002046,
+        "avg_stock_depot": 1.5630684931506849,
+        "avg_stock_a": 5.293972602739726,
+        "avg_stock_b": 5.04641095890411,
+        "mean_lost_a": 207.58,
+        "mean_lost_b": 251.66
+      },
+      "200004": {
+        "n_years": 50,
+        "mean_total_reward": 96833.14,
+        "std_total_reward": 1255.8380892975863,
+        "mean_discounted_reward": 25775.09066642955,
+        "fill_rate_a": 0.9679856449645227,
+        "fill_rate_b": 0.9428928009852325,
+        "fill_rate": 0.9596490779437122,
+        "avg_stock_depot": 1.8253698630136983,
+        "avg_stock_a": 4.949479452054795,
+        "avg_stock_b": 5.429698630136987,
+        "mean_lost_a": 234.08,
+        "mean_lost_b": 207.74
+      }
+    }
+  },
+  "comparison": {
+    "years": [
+      950000,
+      950049
+    ],
+    "n_years": 50,
+    "metrics": {
+      "settled": {
+        "mean_total_reward": {
+          "value": 96423.0,
+          "std_over_years": 1067.2878463370487
+        },
+        "fill_rate_a": {
+          "value": 0.9565163873890138,
+          "std_over_years": 0.005334902487138023
+        },
+        "fill_rate_b": {
+          "value": 0.9287630713743773,
+          "std_over_years": 0.008994638921978776
+        },
+        "fill_rate": {
+          "value": 0.9472959347692668,
+          "std_over_years": 0.005407293110173243
+        },
+        "avg_stock_depot": {
+          "value": 4.235287671232877,
+          "std_over_years": 0.3358279342507038
+        },
+        "avg_stock_a": {
+          "value": 3.970191780821918,
+          "std_over_years": 0.257383499679712
+        },
+        "avg_stock_b": {
+          "value": 3.9129863013698634,
+          "std_over_years": 0.3663967708983641
+        },
+        "mean_lost_a": {
+          "value": 317.94,
+          "std_over_years": 42.0414809735454
+        },
+        "mean_lost_b": {
+          "value": 259.14,
+          "std_over_years": 36.34809598359525
+        }
+      },
+      "echelon": {
+        "mean_total_reward": {
+          "value": 96165.9,
+          "std_over_years": 1221.0467949715132
+        },
+        "fill_rate_a": {
+          "value": 0.968095058344685,
+          "std_over_years": 0.004107681117940314
+        },
+        "fill_rate_b": {
+          "value": 0.9604092673432809,
+          "std_over_years": 0.007641647798874336
+        },
+        "fill_rate": {
+          "value": 0.9655416167402169,
+          "std_over_years": 0.0043992646183741765
+        },
+        "avg_stock_depot": {
+          "value": 2.3998356164383567,
+          "std_over_years": 0.18568564897713322
+        },
+        "avg_stock_a": {
+          "value": 5.940164383561645,
+          "std_over_years": 0.3220035622373498
+        },
+        "avg_stock_b": {
+          "value": 5.949643835616438,
+          "std_over_years": 0.4229277095119337
+        },
+        "mean_lost_a": {
+          "value": 233.28,
+          "std_over_years": 31.833136374359523
+        },
+        "mean_lost_b": {
+          "value": 144.02,
+          "std_over_years": 29.8694369767179
+        }
+      },
+      "v2": {
+        "mean_total_reward": {
+          "value": 96851.604,
+          "std_over_seeds": 47.663972557897615,
+          "std_over_years": 1147.1635795957868,
+          "per_seed": {
+            "200000": 96853.66,
+            "200001": 96908.64,
+            "200002": 96879.58,
+            "200003": 96783.0,
+            "200004": 96833.14
+          }
+        },
+        "fill_rate_a": {
+          "value": 0.9650878315909251,
+          "std_over_seeds": 0.005494562495282693,
+          "std_over_years": 0.0040118665165350675,
+          "per_seed": {
+            "200000": 0.9602555896560591,
+            "200001": 0.967033748557111,
+            "200002": 0.9585542115945359,
+            "200003": 0.9716099631823976,
+            "200004": 0.9679856449645227
+          }
+        },
+        "fill_rate_b": {
+          "value": 0.9341169743685604,
+          "std_over_seeds": 0.005596089218995206,
+          "std_over_years": 0.009706202747672999,
+          "per_seed": {
+            "200000": 0.929439319133963,
+            "200001": 0.936471196243801,
+            "200002": 0.930962251080347,
+            "200003": 0.930819304399459,
+            "200004": 0.9428928009852325
+          }
+        },
+        "fill_rate": {
+          "value": 0.9547984189145746,
+          "std_over_seeds": 0.004759828535543059,
+          "std_over_years": 0.005229073146235667,
+          "per_seed": {
+            "200000": 0.9500175351433497,
+            "200001": 0.9568799865563901,
+            "200002": 0.9493873659292165,
+            "200003": 0.9580581290002046,
+            "200004": 0.9596490779437122
+          }
+        },
+        "avg_stock_depot": {
+          "value": 1.4820931506849315,
+          "std_over_seeds": 0.29027375771711705,
+          "std_over_years": 0.10865104247502208,
+          "per_seed": {
+            "200000": 1.0415890410958903,
+            "200001": 1.5863013698630135,
+            "200002": 1.3941369863013697,
+            "200003": 1.5630684931506849,
+            "200004": 1.8253698630136983
+          }
+        },
+        "avg_stock_a": {
+          "value": 4.882838356164384,
+          "std_over_seeds": 0.3762543455665371,
+          "std_over_years": 0.3450750571682569,
+          "per_seed": {
+            "200000": 4.581315068493151,
+            "200001": 5.173095890410959,
+            "200002": 4.416328767123288,
+            "200003": 5.293972602739726,
+            "200004": 4.949479452054795
+          }
+        },
+        "avg_stock_b": {
+          "value": 4.915123287671232,
+          "std_over_seeds": 0.334751195546592,
+          "std_over_years": 0.4608688362778812,
+          "per_seed": {
+            "200000": 4.716986301369863,
+            "200001": 4.806849315068493,
+            "200002": 4.575671232876712,
+            "200003": 5.04641095890411,
+            "200004": 5.429698630136987
+          }
+        },
+        "mean_lost_a": {
+          "value": 255.26799999999997,
+          "std_over_seeds": 40.174702488008556,
+          "std_over_years": 31.651897708848807,
+          "per_seed": {
+            "200000": 290.6,
+            "200001": 241.04,
+            "200002": 303.04,
+            "200003": 207.58,
+            "200004": 234.08
+          }
+        },
+        "mean_lost_b": {
+          "value": 239.664,
+          "std_over_seeds": 20.35700567372323,
+          "std_over_years": 38.950024285444734,
+          "per_seed": {
+            "200000": 256.68,
+            "200001": 231.1,
+            "200002": 251.14,
+            "200003": 251.66,
+            "200004": 207.74
+          }
+        }
+      }
+    },
+    "paired": {
+      "v2_minus_settled": {
+        "mean_difference": 428.6039999999999,
+        "std_difference": 303.74632404595127,
+        "std_error": 42.95621709867572,
+        "years_better": 47,
+        "n_years": 50
+      },
+      "v2_minus_echelon": {
+        "mean_difference": 685.704,
+        "std_difference": 257.29851238098826,
+        "std_error": 36.38750457876153,
+        "years_better": 49,
+        "n_years": 50
+      },
+      "echelon_minus_settled": {
+        "mean_difference": -257.1,
+        "std_difference": 357.26125180435724,
+        "std_error": 50.52437076121114,
+        "years_better": 13,
+        "n_years": 50
+      }
+    },
+    "per_seed": {
+      "200000": {
+        "vs_settled": {
+          "mean_difference": 430.66,
+          "std_difference": 327.953805233827,
+          "std_error": 46.379671919354266,
+          "years_better": 45,
+          "n_years": 50
+        },
+        "vs_echelon": {
+          "mean_difference": 687.76,
+          "std_difference": 358.0947064332426,
+          "std_error": 50.642239045190365,
+          "years_better": 48,
+          "n_years": 50
+        }
+      },
+      "200001": {
+        "vs_settled": {
+          "mean_difference": 485.64,
+          "std_difference": 370.52729993888437,
+          "std_error": 52.40047328030539,
+          "years_better": 46,
+          "n_years": 50
+        },
+        "vs_echelon": {
+          "mean_difference": 742.74,
+          "std_difference": 327.8033762324418,
+          "std_error": 46.358398045960946,
+          "years_better": 50,
+          "n_years": 50
+        }
+      },
+      "200002": {
+        "vs_settled": {
+          "mean_difference": 456.58,
+          "std_difference": 304.9070176098856,
+          "std_error": 43.12036395666323,
+          "years_better": 46,
+          "n_years": 50
+        },
+        "vs_echelon": {
+          "mean_difference": 713.68,
+          "std_difference": 314.7944220650444,
+          "std_error": 44.518654104378605,
+          "years_better": 49,
+          "n_years": 50
+        }
+      },
+      "200003": {
+        "vs_settled": {
+          "mean_difference": 360.0,
+          "std_difference": 415.39786681578187,
+          "std_error": 58.74612970317313,
+          "years_better": 42,
+          "n_years": 50
+        },
+        "vs_echelon": {
+          "mean_difference": 617.1,
+          "std_difference": 345.27647898282254,
+          "std_error": 48.82946793459365,
+          "years_better": 49,
+          "n_years": 50
+        }
+      },
+      "200004": {
+        "vs_settled": {
+          "mean_difference": 410.14,
+          "std_difference": 396.7582932533435,
+          "std_error": 56.110095930288,
+          "years_better": 41,
+          "n_years": 50
+        },
+        "vs_echelon": {
+          "mean_difference": 667.24,
+          "std_difference": 288.9467545046587,
+          "std_error": 40.863241902417755,
+          "years_better": 50,
+          "n_years": 50
+        }
+      }
+    }
+  }
+}
