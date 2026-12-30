@@ -421,6 +421,40 @@ def facts(test_res, hold_res, summary, first, dec, extra, stats=None) -> list[tu
             sp = stats[label]["seed_spread"]
             F.append((f"{title}: spread across the 5 V2 seeds: std, min – max of the per-seed mean reward",
                       f"{sp['std']:,.0f}; {sp['min']:,.0f} – {sp['max']:,.0f}", srcs[label]))
+    F += supplementary_facts()
+    return F
+
+
+def supplementary_facts() -> list[tuple[str, str, str]]:
+    """Behaviour (seeds 960000–960019) and robustness (970000–970049) facts, if those one-time runs exist."""
+    F = []
+    beh = ARCHIVE / "behaviour" / "behaviour.json"
+    if beh.exists():
+        a = load_json(beh)["analysis"]
+        names = (("settled", "settled"), ("echelon", "echelon"), ("v2", "V2"))
+        F.append(("Behaviour (supplementary): mean depot order, settled / echelon / V2",
+                  " / ".join(f"{a[p]['distributions']['order']['mean']:.2f}" for p, _ in names), rel(beh)))
+        F.append(("Behaviour: share of days V2 orders 30 (settled / echelon / V2)",
+                  " / ".join(f"{100 * a[p]['distributions']['order']['share']['30']:.1f}%" for p, _ in names), rel(beh)))
+        F.append(("Behaviour: mean requested shipment to A / B, settled / echelon / V2",
+                  " ; ".join(f"{a[p]['distributions']['req_a']['mean']:.1f} / {a[p]['distributions']['req_b']['mean']:.1f}" for p, _ in names), rel(beh)))
+        F.append(("Behaviour: share of shortage days (requested A + B > depot stock), settled / echelon / V2",
+                  " / ".join(f"{100 * a[p]['shortage']['share_of_days']:.1f}%" for p, _ in names), rel(beh)))
+        F.append(("Behaviour: Store A fill rate the day after a shortage day, settled / echelon / V2",
+                  " / ".join(f"{100 * a[p]['shortage']['fill_a_on_arrival_shortage']:.1f}%" for p, _ in names), rel(beh)))
+        F.append(("Behaviour: cross-store pattern (mean request B when Store A ≤ 2 / ≥ 8; correlations)",
+                  "see table", "notes/report-material/behaviour/posthoc.md"))
+    rob = ARCHIVE / "robustness" / "robustness.json"
+    if rob.exists():
+        for r in load_json(rob)["settings"].values():
+            m, p = r["comparison"]["metrics"], r["comparison"]["paired"]
+            F.append((f"Robustness (supplementary; trained/tuned on original demand only), {r['label']} "
+                      f"(A {r['demand_mean']['store_a']}, B {r['demand_mean']['store_b']}): reward settled / echelon / V2 ± seeds; "
+                      "V2 − settled, V2 − echelon (years better)",
+                      f"{m['settled']['mean_total_reward']['value']:,.0f} / {m['echelon']['mean_total_reward']['value']:,.0f} / "
+                      f"{m['v2']['mean_total_reward']['value']:,.0f} ± {m['v2']['mean_total_reward']['std_over_seeds']:,.0f}; "
+                      f"{p['v2_minus_settled']['mean_difference']:+,.0f} ({p['v2_minus_settled']['years_better']} of 50), "
+                      f"{p['v2_minus_echelon']['mean_difference']:+,.0f} ({p['v2_minus_echelon']['years_better']} of 50)", rel(rob)))
     return F
 
 

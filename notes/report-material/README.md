@@ -16,6 +16,9 @@ Raw material for the final report and the presentation: facts, tables, figures a
 | [`outline.md`](outline.md) | Section headings with fact bullets, and which table or figure goes where |
 | [`presentation.md`](presentation.md) | The figures and numbers that tell the story, in order |
 | [`llm-use-log.md`](llm-use-log.md) | What was done with Claude Code: raw material for the LLM-use report |
+| [`statistics.md`](statistics.md) | Supplementary: paired t-test, Wilcoxon signed-rank and bootstrap 95% CIs (test and holdout years), and the spread across seeds |
+| [`behaviour/`](behaviour/) | Supplementary: why DQN wins: findings, tables, post-hoc checks, 3 figures (seeds 960000–960019) |
+| [`robustness.md`](robustness.md) | Supplementary: the same models and targets under shifted demand (seeds 970000–970049); DQN loses under some shifts |
 | [`proposal-commitments.md`](proposal-commitments.md) | Proposal commitments: done, changed or not done, with evidence |
 
 **Regenerate** the tables, figures and facts sheet (seconds; no policy is run):
