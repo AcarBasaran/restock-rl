@@ -21,6 +21,8 @@ Only what is written in CLAUDE.md counts as decided. No teammate replied in any 
 | Q29 → D29 (fresh holdout years) | #17 | none | DECIDED (provisional): option B; plan in `notes/q29-plan.md` |
 | Q2, Q3, Q6, Q7, Q12, Q13, Q22 → D30 | #10 | none | DECIDED (provisional): option A for all |
 | D23 / Q17 (logging) | — | — | DECIDED (provisional): CSV only (Q30) |
+| Q32 → D27 (supplementary significance tests) | — | — | DECIDED (provisional, 2026-12-30): appendix only; the main text keeps the plain results table |
+| Q33 → D31 (robustness) | — | — | DECIDED (provisional, 2026-12-30): stated plainly in the limitations, headline unchanged, one sentence in the conclusion |
 | Final report: parts and course requirements | #18 | none | **Still open**: who writes what, deadlines, format |
 | Q10, Q16, Q25 (stale CLAUDE.md wording) | — | — | **Still open**: Q16 and Q25 touch Section 2, which needs Acar's approval |
 | Q14, Q15, Q23 (cluster account, quota, shared slots) | — | — | Acar's infrastructure questions; no effect on results |
@@ -431,9 +433,11 @@ not matter this round. It is still undefined.
 - D27 (option B) says the report shows the seed spread and the paired per-year difference, with no formal test.
 - On 2026-12-31 Acar asked for a paired t-test, a Wilcoxon signed-rank test and bootstrap 95% CIs. They were computed from the saved per-year results only (`notes/report-material/statistics.md`). Every p-value is below 1e-8, and the bootstrap CI for V2 − settled is [+344, +510] on the holdout years and [+406, +582] on the test years.
 - **Suggested default:** keep D27's presentation in the main text, and put the tests in an appendix or a footnote. D27 itself is unchanged.
+- **DECIDED (Acar, 2026-12-30; recorded in D27):** the tests go in an appendix only; the main text keeps the plain results table with no formal test.
 
 ## Q33 · new · Robustness: DQN's edge is specific to the training demand
 
-- In the supplementary demand-shift check (`notes/report-material/robustness.md`; no retraining or retuning), V2 loses to the settled baseline when both means drop 20% (−4,238 per year, 0 of 50 years). It also loses to the echelon baseline when demand rises 20% (−3,628) and when the Store B mean is 15 (−2,139).
+- In the supplementary demand-shift check (`notes/report-material/robustness.md`; no retraining or retuning), V2 loses to the settled baseline when both demand means drop 20% (−4,238 per year, 0 of 50 years). It also loses to the echelon baseline when both demand means rise 20% (−3,628) and when Store B's demand mean is 15 instead of 10 (−2,139). Only the demand means change; the lead times are unchanged in every setting.
 - **Suggested default:** state it plainly in the report's limitations (it is already in `limitations.md`), and keep the headline as is. It's a statement about generalization, not about the trained setting.
+- **DECIDED (Acar, 2026-12-30; now D31 in CLAUDE.md):** stated plainly in the limitations, the headline unchanged, and one sentence in the conclusion.
 

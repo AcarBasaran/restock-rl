@@ -8,7 +8,10 @@ go to ``archive/<name>/``, and the command refuses to run if that folder exists.
                 shipment distributions, shortage days, stock over time, implied
                 order-up-to levels.
 ``robustness``  The same models and targets under shifted demand on seeds.robustness
-                (notes/plan-robustness.md). No retraining and no retuning.
+                (notes/plan-robustness.md). No retraining and no retuning. Only the
+                Poisson demand means change; lead times stay as configured.
+``robustness-material``  Re-renders notes/report-material/robustness.md from the saved
+                robustness.json. No policy is run.
 """
 from __future__ import annotations
 
@@ -34,11 +37,11 @@ ROOT = Path(__file__).resolve().parent.parent
 MATERIAL = ROOT / "notes" / "report-material"
 FEATURES = ["depot", "store_a", "store_b", "depot_pipe", "b_pipe1", "b_pipe2"]
 POLICY_ORDER = ["settled", "echelon", "v2"]
-ROBUSTNESS_SETTINGS = {  # name -> (label, Store A mean, Store B mean)
+ROBUSTNESS_SETTINGS = {  # name -> (label, Store A demand mean, Store B demand mean); lead times never change
     "original": ("Original demand (reference)", 20, 10),
-    "minus20": ("Both means −20%", 16, 8),
-    "plus20": ("Both means +20%", 24, 12),
-    "b15": ("Store B mean 15", 20, 15),
+    "minus20": ("Both demand means −20%", 16, 8),
+    "plus20": ("Both demand means +20%", 24, 12),
+    "b15": ("Store B demand mean 15", 20, 15),
 }
 STOCK_WINDOWS = [(50, 70), (150, 170), (250, 270)]  # decision days shown in the stock figure (plan)
 
@@ -400,24 +403,53 @@ def run_robustness(checkpoint_dir: Path, archive: Path = ARCHIVE, material: Path
               "plan": "notes/plan-robustness.md", "seeds": [seeds[0], seeds[-1]], "supplementary": True,
               "trained_and_tuned_on": "original demand only (Store A 20, Store B 10)", "settings": results}
     (out_dir / "robustness.json").write_text(json.dumps(record, indent=2, default=float))
-    detail = "\n".join(markdown(r["comparison"], f"{r['label']} (A {r['demand_mean']['store_a']}, B {r['demand_mean']['store_b']})",
-                                targets) for r in results.values())
-    (out_dir / "robustness.md").write_text(detail)
+    (out_dir / "robustness.md").write_text(robustness_detail(record, targets))
     material.mkdir(parents=True, exist_ok=True)
-    (material / "robustness.md").write_text(robustness_summary(record) + "\n## Full tables\n\n" + detail)
+    (material / "robustness.md").write_text(robustness_material(record, targets))
     return record
+
+
+def setting_title(name: str, result: dict[str, Any]) -> str:
+    """Display title of a robustness setting, e.g. "Store B demand mean 15 (demand means: A 20, B 15)".
+
+    Uses the current label from ROBUSTNESS_SETTINGS, not the label stored in the record: the one-time
+    run stored shorter labels such as "Store B mean 15", where "mean" was always the Poisson demand mean.
+    """
+    d = result["demand_mean"]
+    return f"{ROBUSTNESS_SETTINGS[name][0]} (demand means: A {d['store_a']}, B {d['store_b']})"
+
+
+def robustness_detail(record: dict[str, Any], targets: dict[str, list[int]]) -> str:
+    return "\n".join(markdown(r["comparison"], setting_title(name, r), targets) for name, r in record["settings"].items())
+
+
+def robustness_material(record: dict[str, Any], targets: dict[str, list[int]]) -> str:
+    return robustness_summary(record) + "\n## Full tables\n\n" + robustness_detail(record, targets)
+
+
+def rerender_robustness(archive: Path = ARCHIVE, material: Path = MATERIAL) -> Path:
+    """Re-render notes/report-material/robustness.md from the saved robustness.json. No policy is run."""
+    record = json.loads((archive / "robustness" / "robustness.json").read_text())
+    material.mkdir(parents=True, exist_ok=True)
+    path = material / "robustness.md"
+    path.write_text(robustness_material(record, targets_of(load_config(), load_echelon_config())))
+    return path
 
 
 def robustness_summary(record: dict[str, Any]) -> str:
     L = ["# Robustness to shifted demand (supplementary)", "",
          "**DQN was trained only on the original demand (Store A 20, Store B 10), and the baselines were tuned only on it. "
          "Nothing was retrained or retuned for these settings.** Seeds 970000–970049 (50 years, the same in every setting). "
-         "Plan: `notes/plan-robustness.md`. Data: `archive/robustness/`. Supplementary: this never changes the headline results.", "",
+         "Plan: `notes/plan-robustness.md`. Data: `archive/robustness/`.", "",
+         "**Only the Poisson demand means change.** The lead times (depot 2 days, Store A 1 day, Store B 3 days), prices, "
+         "holding costs, action grid and starting-stock distribution are unchanged. In \"Store B demand mean 15\", Store B's "
+         "daily demand is Poisson with mean 15 instead of 10; its lead time is still 3 days.", "",
+         "Supplementary: reported as a limitation, and the headline results are unchanged (D31).", "",
          "| Setting | Settled reward | Echelon reward | V2 reward (± seeds) | Fill overall: settled / echelon / V2 | V2 − settled (years better) | V2 − echelon (years better) |",
          "|---|---|---|---|---|---|---|"]
-    for r in record["settings"].values():
+    for name, r in record["settings"].items():
         m, p = r["comparison"]["metrics"], r["comparison"]["paired"]
-        L.append(f"| {r['label']} (A {r['demand_mean']['store_a']}, B {r['demand_mean']['store_b']}) | "
+        L.append(f"| {setting_title(name, r)} | "
                  f"{m['settled']['mean_total_reward']['value']:,.0f} | {m['echelon']['mean_total_reward']['value']:,.0f} | "
                  f"{m['v2']['mean_total_reward']['value']:,.0f} ± {m['v2']['mean_total_reward']['std_over_seeds']:,.0f} | "
                  + " / ".join(f"{100 * m[n]['fill_rate']['value']:.1f}%" for n in POLICY_ORDER) + " | "
@@ -433,9 +465,14 @@ def main() -> None:
         p = sub.add_parser(name)
         p.add_argument("--checkpoint-dir", type=Path, required=True, help="folder with the results-v1 checkpoint files")
     sub.add_parser("behaviour-posthoc", help="post-hoc checks from the saved behaviour logs (no policy is run)")
+    sub.add_parser("robustness-material", help="re-render notes/report-material/robustness.md from the saved "
+                                               "robustness.json (no policy is run)")
     args = parser.parse_args()
     if args.cmd == "behaviour-posthoc":
         print(behaviour_posthoc())
+        return
+    if args.cmd == "robustness-material":
+        print(f"wrote {rerender_robustness().relative_to(ROOT)}")
         return
     if args.cmd == "behaviour":
         record = run_behaviour(args.checkpoint_dir)

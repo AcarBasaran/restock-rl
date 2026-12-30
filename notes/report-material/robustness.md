@@ -1,17 +1,21 @@
 # Robustness to shifted demand (supplementary)
 
-**DQN was trained only on the original demand (Store A 20, Store B 10), and the baselines were tuned only on it. Nothing was retrained or retuned for these settings.** Seeds 970000–970049 (50 years, the same in every setting). Plan: `notes/plan-robustness.md`. Data: `archive/robustness/`. Supplementary: this never changes the headline results.
+**DQN was trained only on the original demand (Store A 20, Store B 10), and the baselines were tuned only on it. Nothing was retrained or retuned for these settings.** Seeds 970000–970049 (50 years, the same in every setting). Plan: `notes/plan-robustness.md`. Data: `archive/robustness/`.
+
+**Only the Poisson demand means change.** The lead times (depot 2 days, Store A 1 day, Store B 3 days), prices, holding costs, action grid and starting-stock distribution are unchanged. In "Store B demand mean 15", Store B's daily demand is Poisson with mean 15 instead of 10; its lead time is still 3 days.
+
+Supplementary: reported as a limitation, and the headline results are unchanged (D31).
 
 | Setting | Settled reward | Echelon reward | V2 reward (± seeds) | Fill overall: settled / echelon / V2 | V2 − settled (years better) | V2 − echelon (years better) |
 |---|---|---|---|---|---|---|
-| Original demand (reference) (A 20, B 10) | 96,424 | 96,280 | 96,974 ± 57 | 94.6% / 96.5% / 95.4% | +550 (48 of 50) | +694 (48 of 50) |
-| Both means −20% (A 16, B 8) | 69,428 | 66,376 | 65,190 ± 963 | 99.3% / 99.7% / 99.7% | -4,238 (0 of 50) | -1,186 (0 of 50) |
-| Both means +20% (A 24, B 12) | 106,899 | 110,971 | 107,343 ± 162 | 82.9% / 87.1% / 83.0% | +444 (50 of 50) | -3,628 (0 of 50) |
-| Store B mean 15 (A 20, B 15) | 102,799 | 105,441 | 103,302 ± 616 | 83.4% / 86.4% / 83.8% | +503 (50 of 50) | -2,139 (0 of 50) |
+| Original demand (reference) (demand means: A 20, B 10) | 96,424 | 96,280 | 96,974 ± 57 | 94.6% / 96.5% / 95.4% | +550 (48 of 50) | +694 (48 of 50) |
+| Both demand means −20% (demand means: A 16, B 8) | 69,428 | 66,376 | 65,190 ± 963 | 99.3% / 99.7% / 99.7% | -4,238 (0 of 50) | -1,186 (0 of 50) |
+| Both demand means +20% (demand means: A 24, B 12) | 106,899 | 110,971 | 107,343 ± 162 | 82.9% / 87.1% / 83.0% | +444 (50 of 50) | -3,628 (0 of 50) |
+| Store B demand mean 15 (demand means: A 20, B 15) | 102,799 | 105,441 | 103,302 ± 616 | 83.4% / 86.4% / 83.8% | +503 (50 of 50) | -2,139 (0 of 50) |
 
 ## Full tables
 
-### Original demand (reference) (A 20, B 10)
+### Original demand (reference) (demand means: A 20, B 10)
 
 | Metric | Settled baseline (60 / 24 / 32) | Echelon baseline (120 / 28 / 36) | V2 DQN, 5 seeds |
 |---|---|---|---|
@@ -41,7 +45,7 @@ Baselines: value (± std over years). V2: mean ± std over the 5 seeds of each s
 | 200003 | 96,931.2 | +507.2, 45 of 50 | +651.6, 46 of 50 |
 | 200004 | 97,009.1 | +585.0, 44 of 50 | +729.4, 48 of 50 |
 
-### Both means −20% (A 16, B 8)
+### Both demand means −20% (demand means: A 16, B 8)
 
 | Metric | Settled baseline (60 / 24 / 32) | Echelon baseline (120 / 28 / 36) | V2 DQN, 5 seeds |
 |---|---|---|---|
@@ -71,7 +75,7 @@ Baselines: value (± std over years). V2: mean ± std over the 5 seeds of each s
 | 200003 | 65,433.1 | -3,995.0, 0 of 50 | -943.3, 0 of 50 |
 | 200004 | 64,905.8 | -4,522.2, 0 of 50 | -1,470.6, 0 of 50 |
 
-### Both means +20% (A 24, B 12)
+### Both demand means +20% (demand means: A 24, B 12)
 
 | Metric | Settled baseline (60 / 24 / 32) | Echelon baseline (120 / 28 / 36) | V2 DQN, 5 seeds |
 |---|---|---|---|
@@ -101,7 +105,7 @@ Baselines: value (± std over years). V2: mean ± std over the 5 seeds of each s
 | 200003 | 107,384.7 | +485.9, 49 of 50 | -3,586.6, 0 of 50 |
 | 200004 | 107,544.5 | +645.7, 50 of 50 | -3,426.8, 0 of 50 |
 
-### Store B mean 15 (A 20, B 15)
+### Store B demand mean 15 (demand means: A 20, B 15)
 
 | Metric | Settled baseline (60 / 24 / 32) | Echelon baseline (120 / 28 / 36) | V2 DQN, 5 seeds |
 |---|---|---|---|

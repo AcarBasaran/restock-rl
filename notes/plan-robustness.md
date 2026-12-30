@@ -8,12 +8,14 @@
 - **The same 50 seeds are used in every setting.** Each setting's comparison is paired, and the settings differ only in the demand means. The test and holdout years are not used.
 
 ## Settings
-| Setting | Store A mean | Store B mean |
+| Setting | Store A demand mean | Store B demand mean |
 |---|---|---|
 | Original demand (reference on the new seeds) | 20 | 10 |
-| Both −20% | 16 | 8 |
-| Both +20% | 24 | 12 |
-| Store B mean 15 | 20 | 15 |
+| Both demand means −20% | 16 | 8 |
+| Both demand means +20% | 24 | 12 |
+| Store B demand mean 15 | 20 | 15 |
+
+*Wording clarified on 2026-12-30, after the run: "mean" in this table always meant the Poisson demand mean, as the next line says. Only the labels gained the word "demand"; the settings, seeds and everything else in this plan are unchanged. The original wording is in the git history.*
 
 **Only the Poisson demand means change.** Everything else stays as configured:
 - lead times, prices, holding costs and the action grid

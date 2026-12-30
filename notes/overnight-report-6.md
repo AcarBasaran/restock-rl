@@ -15,7 +15,7 @@ Unattended night, pre-approved by Acar: branches, commits, pushes, PRs, and merg
   - it runs the depot as a steady pass-through
   - it asks for more than the depot holds, so the proportional split allocates
   - it coordinates the two stores in a way an order-up-to rule can't
-- **Robustness** (seeds 970000–970049, no retraining or retuning): **DQN's edge is specific to the training demand.** At demand −20% it loses to both baselines (−4,238 per year vs settled). At +20% demand and with the Store B mean at 15, it still beats the settled rule but loses clearly to the echelon rule.
+- **Robustness** (seeds 970000–970049, no retraining or retuning): **DQN's edge is specific to the training demand.** Only the demand means were shifted; lead times were unchanged. With both demand means −20% it loses to both baselines (−4,238 per year vs settled). With both demand means +20%, and with Store B's demand mean at 15 instead of 10, it still beats the settled rule but loses clearly to the echelon rule.
 - **Statistics** (saved test and holdout results): bootstrap 95% CI for V2 − settled is [+406, +582] on the test years and [+344, +510] on the holdout years. Paired t-test and Wilcoxon p < 1e-8 for every comparison. Added to the facts sheet.
 - **Cleanup and release:** README with summary, results table and repo map; a notes index; a stale note removed; every `src/` file has a docstring. 160 tests pass on `main`. **`v1.0` is tagged and released** (pointing to `results-v1` and `results-v2`).
 
@@ -43,20 +43,21 @@ The nested R² and the direct correlations were added after the run, from the sa
 
 ## 2. Robustness table (supplementary)
 
-**Run:** once from `main` at `f5ff514`, SLURM job 2430507, plan `notes/plan-robustness.md`. 50 new years, the same in every setting. Only the demand means change. **DQN was trained only on the original demand, and the baselines were tuned only on it. Nothing was retrained or retuned.**
+**Run:** once from `main` at `f5ff514`, SLURM job 2430507, plan `notes/plan-robustness.md`. 50 new years, the same in every setting. Only the Poisson demand means change; the lead times (depot 2 days, Store A 1 day, Store B 3 days), costs and action grid are unchanged. **DQN was trained only on the original demand, and the baselines were tuned only on it. Nothing was retrained or retuned.**
 
-| Setting (Store A, Store B mean) | Settled reward | Echelon reward | V2 reward (± seeds) | Fill overall: settled / echelon / V2 | V2 − settled (years better) | V2 − echelon (years better) |
+| Setting (Store A, Store B demand mean) | Settled reward | Echelon reward | V2 reward (± seeds) | Fill overall: settled / echelon / V2 | V2 − settled (years better) | V2 − echelon (years better) |
 |---|---|---|---|---|---|---|
 | Original (20, 10), reference | 96,424 | 96,280 | 96,974 ± 57 | 94.6% / 96.5% / 95.4% | +550 (48 of 50) | +694 (48 of 50) |
-| Both −20% (16, 8) | 69,428 | 66,376 | 65,190 ± 963 | 99.3% / 99.7% / 99.7% | **−4,238 (0 of 50)** | **−1,186 (0 of 50)** |
-| Both +20% (24, 12) | 106,899 | 110,971 | 107,343 ± 162 | 82.9% / 87.1% / 83.0% | +444 (50 of 50) | **−3,628 (0 of 50)** |
-| Store B mean 15 (20, 15) | 102,799 | 105,441 | 103,302 ± 616 | 83.4% / 86.4% / 83.8% | +503 (50 of 50) | **−2,139 (0 of 50)** |
+| Both demand means −20% (16, 8) | 69,428 | 66,376 | 65,190 ± 963 | 99.3% / 99.7% / 99.7% | **−4,238 (0 of 50)** | **−1,186 (0 of 50)** |
+| Both demand means +20% (24, 12) | 106,899 | 110,971 | 107,343 ± 162 | 82.9% / 87.1% / 83.0% | +444 (50 of 50) | **−3,628 (0 of 50)** |
+| Store B demand mean 15 (20, 15) | 102,799 | 105,441 | 103,302 ± 616 | 83.4% / 86.4% / 83.8% | +503 (50 of 50) | **−2,139 (0 of 50)** |
 
 **Honest reading: DQN loses under some shifts.**
 - **At lower demand** every policy over-supplies. V2 holds the most store stock (12.5 / 14.3 units, against 8.5 / 8.7 for the settled rule) and earns the least.
 - **At higher demand** supply is tight. The echelon rule's high system-wide target (120) pulls the most stock through and wins clearly.
 - **The link to behaviour:** this fits the behaviour finding that V2 learned a near-constant order tuned to the original demand. It is an interpretation; V2's orders under shift were not logged.
 - **Where it's recorded:** a limitation in `notes/report-material/limitations.md`, and Q33 in `notes/open-questions.md`.
+- **Update 2026-12-30:** Acar decided Q33 (now D31): stated plainly in the limitations, the headline unchanged, and one sentence in the conclusion.
 
 ## 3. Statistics (supplementary to D27)
 
@@ -111,9 +112,11 @@ From the saved per-year results only (`notes/report-material/statistics.md`, `sr
 4. **Write the LLM-use report** from `notes/report-material/llm-use-log.md`; this report and reports 4–5 add to it.
 5. **Acar:**
    - the Section 2 wording (Q16, Q25) and Q10, if wanted
-   - whether the supplementary statistics go in the main text or an appendix (Q32)
+   - whether the supplementary statistics go in the main text or an appendix (Q32). *Update 2026-12-30: decided, appendix only (D27).*
 
 ## 6. Open questions
+
+*Update 2026-12-30: Acar decided Q32 (appendix only; recorded in D27) and Q33 (limitations plus one sentence in the conclusion; now D31).*
 
 | # | Question | Suggested default |
 |---|---|---|
