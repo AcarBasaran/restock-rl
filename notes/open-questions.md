@@ -24,7 +24,7 @@ Only what is written in CLAUDE.md counts as decided. No teammate replied in any 
 | Q32 → D27 (supplementary significance tests) | — | — | DECIDED (provisional, 2026-12-30): appendix only; the main text keeps the plain results table |
 | Q33 → D31 (robustness) | — | — | DECIDED (provisional, 2026-12-30): stated plainly in the limitations, headline unchanged, one sentence in the conclusion |
 | Final report: parts and course requirements | #18 | none | **Still open**: who writes what, deadlines, format |
-| Q10, Q16, Q25 (stale CLAUDE.md wording) | — | — | **Still open**: Q16 and Q25 touch Section 2, which needs Acar's approval |
+| Q10, Q16, Q25 (stale CLAUDE.md wording) | — | — | DECIDED (Acar, 2026-12-30): the suggested wording is in CLAUDE.md; Acar approved the two Section 2 edits (Q16, Q25) |
 | Q14, Q15, Q23 (cluster account, quota, shared slots) | — | — | Acar's infrastructure questions; no effect on results |
 | Q24 ("clearly below") | — | — | Not needed: tuned DQN is above the baseline |
 | Results storage | — | — | `archive/` and the `results-v1` release (PR #20) |
@@ -147,6 +147,7 @@ first day's demand.
   say otherwise. I left that wording alone because only Section 3 was in
   scope.
 - **Suggested change:** update those three phrases to point to D25.
+- **DECIDED (Acar, 2026-12-30):** done. Section 0, the Section 5 heading and the Section 6 conventions heading now say the layout and conventions are decided as a starting point (D25), and that teammates can object.
 
 ## Q11 · new (D21 follow-up) · Same demand on every teammate's machine
 
@@ -225,6 +226,7 @@ first day's demand.
   … The number is open; see D18". D18 is now decided (5 seeds). Section 2
   needs approval to change, so it was left alone.
 - **Suggested change:** "The number is decided; see D18."
+- **DECIDED (Acar, 2026-12-30; Section 2 edit approved by Acar):** Section 2 now reads "The number is decided; see D18."
 
 ## Q17 · D23 · Logging
 
@@ -351,6 +353,8 @@ first day's demand.
   The "when" part is now decided (provisional) in D20. Section 2 needs
   approval to change, so it was left alone (same situation as Q16).
 - **Suggested change:** "Which reduction is open; when is decided; see D20."
+- **Updated suggestion (overnight report 5, after D20 recorded "no reduction"):** "Which reduction is decided (none); see D20." The earlier wording would now be wrong, because D20 records that no reduction was used.
+- **DECIDED (Acar, 2026-12-30; Section 2 edit approved by Acar):** Section 2 now reads "Which reduction is decided (none); see D20."
 
 ## Q26 · D18/D20 · What comes after tuning round 1?
 

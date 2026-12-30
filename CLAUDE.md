@@ -16,7 +16,7 @@ This is a team project. Many design choices are **not settled** and must be agre
   - Do **not** hide the choice behind a guess. Making something a config option is fine only after the user confirms that approach.
   - When a decision is made, the user updates this file to `DECIDED: <answer>`. Treat only what is written in this file as decided, not something said earlier in a session.
 - Items tagged **[team]** need a team discussion; the user will come back with an answer. Items tagged **[Acar]** the user can answer directly.
-- Sections 5 and 6 contain **proposals**, not team decisions (see D25). Follow them only as a starting point and ask before relying on them in a way that is hard to change later.
+- Sections 5 and 6 are **decided as a starting point** (D25): follow them. Teammates can still object, so ask before relying on them in a way that is hard to change later.
 - If you notice a new ambiguity that is not listed here and that changes results, behavior, or the comparison, treat it as `OPEN`: stop, describe it, and propose adding it to Section 3.
 - If something in the settled spec looks wrong to you, say so and explain why, but do not change it without the user's approval.
 
@@ -80,10 +80,10 @@ There is no pending-shipment variable for Store A, since its delivery time is on
 - Main metric: cumulative reward (profit) over 365 days.
 - Also measured: fill rate (percentage of customer demand met) and average stock levels.
 - Both methods are tested with the same customer demands and initial stocks.
-- DQN is run with several random seeds and results are averaged. The number is open; see D18.
+- DQN is run with several random seeds and results are averaged. The number is decided; see D18.
 
 **Fallback (settled in principle)**
-- If DQN training is unstable or too slow, the scope can be reduced, either by reducing the number of actions or by focusing only on distribution between stores. Which reduction and when is open; see D20.
+- If DQN training is unstable or too slow, the scope can be reduced, either by reducing the number of actions or by focusing only on distribution between stores. Which reduction is decided (none); see D20.
 - Demand and cost values may be updated after first trials. Any such change is a team decision.
 
 ---
@@ -201,7 +201,7 @@ When unsure whether something belongs here or in Section 3, assume Section 3 and
 
 ---
 
-## 5. Repository layout (proposed — see D25)
+## 5. Repository layout (decided as a starting point — see D25)
 
 ```
 restock-rl/
@@ -237,7 +237,7 @@ Do not create new top-level folders without asking.
 - **Reproducibility.** Demand must be reproducible, so both methods can be tested on the same demands (Section 2). Use seeded random number generators. Do not store demand data files unless asked.
 - Code and comments in English.
 
-**Proposed conventions (see D25 — ask before relying on them):**
+**Conventions (decided as a starting point in D25; teammates can object):**
 - Keep demand means, delivery times, costs, action grids, γ, and seeds in a config file instead of hardcoding them.
 - Build and test the environment before any training code. Tests should cover:
   - one hand-traced day with fixed demand

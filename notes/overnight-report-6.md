@@ -111,12 +111,12 @@ From the saved per-year results only (`notes/report-material/statistics.md`, `sr
 3. **Make the presentation** from `notes/report-material/presentation.md` (now 9 points, including why DQN wins and the robustness caveat).
 4. **Write the LLM-use report** from `notes/report-material/llm-use-log.md`; this report and reports 4–5 add to it.
 5. **Acar:**
-   - the Section 2 wording (Q16, Q25) and Q10, if wanted
+   - the Section 2 wording (Q16, Q25) and Q10, if wanted. *Update 2026-12-30: decided, the suggested wording is in CLAUDE.md.*
    - whether the supplementary statistics go in the main text or an appendix (Q32). *Update 2026-12-30: decided, appendix only (D27).*
 
 ## 6. Open questions
 
-*Update 2026-12-30: Acar decided Q32 (appendix only; recorded in D27) and Q33 (limitations plus one sentence in the conclusion; now D31).*
+*Update 2026-12-30: Acar decided Q32 (appendix only; recorded in D27) and Q33 (limitations plus one sentence in the conclusion; now D31). Q10, Q16 and Q25 were then resolved with the suggested wording (Q16 and Q25 edit Section 2, with Acar's approval).*
 
 | # | Question | Suggested default |
 |---|---|---|
