@@ -34,7 +34,7 @@ On VALAR, `/home` has a tight quota, so the venv can live on `/scratch` with a s
 .venv/bin/python -m src.baseline grid-search --coarse 2    # coarse pass, then fine pass
 ```
 
-**Baseline on the test years** (tuned targets from the config, 50 test years):
+**Baseline on the test years** (tuned targets from the config, 50 test years). *Already run once (2026-11-15); the result is in `archive/baseline/` and `notes/data/test-years/`. Don't re-run it for the report: that would be another use of the test years (D18). To check reproducibility, use "Reproducing the reported results" below, which uses the tuning years only.*
 
 ```bash
 .venv/bin/python -m src.baseline evaluate --seeds test
@@ -47,7 +47,7 @@ On VALAR, `/home` has a tight quota, so the venv can live on `/scratch` with a s
 .venv/bin/python -m src.train_dqn --seed 200000 --timesteps 40000 --out-dir /scratch/$USER/restock-rl/smoke
 ```
 
-**DQN training** (D22: only as SLURM jobs, never on the login node). One job per training seed, 2M steps each; outputs go to `/scratch/$USER/restock-rl/runs/dqn/seed_index_<i>/` and logs to `/scratch/$USER/restock-rl/slurm/`:
+**DQN training** (D22: only as SLURM jobs, never on the login node). One job per training seed, 2M steps each; outputs go to `/scratch/$USER/restock-rl/runs/dqn/seed_index_<i>/` and logs to `/scratch/$USER/restock-rl/slurm/`. **Scratch is purged automatically:** copy anything you need again into `archive/` (small files) or a GitHub release (models) as soon as the job ends.
 
 ```bash
 mkdir -p /scratch/$USER/restock-rl/slurm
@@ -58,7 +58,7 @@ squeue -u $USER
 
 The script uses account/partition `ai` with 2 CPUs and no GPU; see the comment at its top and `notes/open-questions.md` before changing it.
 
-**Evaluation and comparison** (greedy DQN vs the tuned baseline on the same 50 test years, plus learning-curve plots; light, runs on the login node in under a minute):
+**Evaluation and comparison** (greedy DQN vs the tuned baseline on the same 50 test years, plus learning-curve plots; light, runs on the login node in under a minute). *This was the first run's one-time test evaluation (2026-11-15; results in `archive/dqn_first_run/`); its training runs no longer exist. Don't re-run it on the test years.*
 
 ```bash
 .venv/bin/python -m src.compare --runs-dir /scratch/$USER/restock-rl/runs/dqn
@@ -79,7 +79,7 @@ done
 .venv/bin/python -m src.tuning test --round-dir /scratch/$USER/restock-rl/runs/tuning1
 ```
 
-`summarize` selects the variant from the tuning-year scores alone. `test` re-derives that selection itself (it has no option to pick a variant) and refuses to run a second time. Outputs go to `results/tuning1/` (not committed).
+`summarize` selects the variant from the tuning-year scores alone. `test` re-derives that selection itself (it has no option to pick a variant) and refuses to run a second time. Outputs go to `results/tuning1/` (not committed). *Both one-time test commands (`test`, `test-extra-seeds`) were run on 2026-11-15; their results are in `archive/tuning1/*_test*/`. Their refusal markers were lost with scratch, so the guard no longer protects them: don't run them again.*
 
 **Extra seeds for the selected variant** (D18: 5 seeds in total). Seeds 200003 and 200004 of V2 are trained as one packed job from a checkout pinned at the round's commit. Each run picks its best checkpoint on the tuning years by the same rule. The checkpoints are then tested once and reported together with the first 3 seeds:
 
