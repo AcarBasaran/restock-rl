@@ -1,5 +1,7 @@
 # Final report: draft outline
 
+> **Superseded (2026-12-30):** use [`notes/report-material/outline.md`](report-material/outline.md). It adds the echelon baseline (D28), the holdout headline (D29) and the closed decisions D27–D30, and every number in it comes from `notes/report-material/facts-sheet.md`. This file is kept for history.
+
 A proposal for the team to edit, not a decision. Every number below already exists in the notes listed next to it; nothing was re-run for this outline. Items marked **[open: …]** depend on a decision that is still open, and the outline shows where each one lands without choosing for the team.
 
 ## The story in one paragraph
