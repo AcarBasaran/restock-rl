@@ -93,6 +93,14 @@ sbatch --job-name=restock-v2-seeds34 --cpus-per-task=2 --mem=4G \
        --extra-dir /scratch/$USER/restock-rl/runs/tuning1_v2_extra
 ```
 
+**Final one-time evaluations** (D28, D29). Each command writes its results into `archive/` and refuses to run again once that folder exists. None of them selects anything:
+
+```bash
+.venv/bin/python -m src.final_eval echelon-test     # echelon baseline on the 50 test years (only the echelon policy runs)
+.venv/bin/python -m src.final_eval holdout --checkpoint-dir <folder with the results-v1 checkpoints>   # plan: notes/q29-plan.md
+.venv/bin/python -m src.final_eval score-tuning <results-v1 checkpoint files>   # re-score on the tuning years, compare with archive/
+```
+
 **Per-year test results.** Because `results/` is not committed, the per-year results of the final comparison are copied into [`notes/data/test-years/`](notes/data/test-years/): one CSV for the baseline and one for each of the 5 V2 seeds, 50 test years each. That folder's README explains the columns and lists the checks.
 
 **Results archive.** [`archive/`](archive/) holds a permanent copy of the other report-critical files from `results/`: summaries, per-year CSVs, run metadata, learning-curve data and plots. The 5 selected V2 checkpoints and the baseline targets are assets of the GitHub release [`results-v1`](https://github.com/AcarBasaran/restock-rl/releases/tag/results-v1). Cluster scratch is purged automatically, so nothing that is needed again should live only there.

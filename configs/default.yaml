@@ -35,6 +35,7 @@ seeds:
   sanity: {start: 0, count: 5}            # quick sanity checks only
   tuning: {start: 100000, count: 20}      # baseline grid search (D12: about 20 years per candidate)
   test: {start: 900000, count: 50}        # final evaluation: 50 test years (D18)
+  holdout: {start: 950000, count: 50}     # fresh holdout years, evaluated exactly once (D29, notes/q29-plan.md)
   random_policy_offset: 7000000          # random sanity policy's own RNG: seed = offset + demand seed
 
 grid_search:          # baseline targets (D12); ranges are inclusive
