@@ -25,6 +25,7 @@ import numpy as np  # noqa: E402
 
 from src.final_eval import METRICS, markdown, read_rows, rewards, saved_test_year_rows  # noqa: E402
 from src.evaluate import summarize  # noqa: E402
+from src.paired_stats import format_p, summarize_difference  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "archive"
@@ -307,8 +308,57 @@ def comparison_csv(result_test: dict[str, Any], result_holdout: dict[str, Any], 
                 w.writerow([label, f"paired_{pair}_years_better", p["years_better"], "", "", "", "", "", ""])
 
 
+# ---------------------------------------------------------------- statistics (supplementary to D27)
+def statistics(test, holdout) -> dict[str, Any]:
+    """Paired tests, bootstrap CIs and the seed spread, from the saved per-year results."""
+    out = {}
+    for label, (settled, echelon, v2) in (("test", test), ("holdout", holdout)):
+        dqn = np.mean([rewards(r) for r in v2], axis=0)
+        per_seed = np.array([rewards(r).mean() for r in v2])
+        out[label] = {
+            "v2_minus_settled": summarize_difference(dqn - rewards(settled)),
+            "v2_minus_echelon": summarize_difference(dqn - rewards(echelon)),
+            "seed_spread": {"per_seed_mean_reward": per_seed.tolist(), "std": float(per_seed.std(ddof=1)),
+                            "min": float(per_seed.min()), "max": float(per_seed.max()),
+                            "per_seed_diff_vs_settled": [float((rewards(r) - rewards(settled)).mean()) for r in v2],
+                            "per_seed_diff_vs_echelon": [float((rewards(r) - rewards(echelon)).mean()) for r in v2]},
+        }
+    return out
+
+
+def statistics_markdown(stats: dict[str, Any]) -> str:
+    L = ["# Paired statistics (supplementary)", "",
+         "From the **saved** per-year results only; nothing was re-evaluated. D27 (option B) keeps the main presentation as "
+         "the seed spread plus the paired per-year difference. These tests are supplementary and may go in an appendix or "
+         "a footnote. Each test treats the 50 years as independent pairs (same demand for both policies, V2 averaged over "
+         "its 5 seeds). The bootstrap resamples years 10,000 times with a fixed RNG seed (0). Computed by "
+         "`src/paired_stats.py` (numpy and the standard library; checked against textbook t-distribution values in "
+         "`tests/test_paired_stats.py`).", "",
+         "| Years | Comparison | Mean difference per year | Bootstrap 95% CI | Paired t-test | Wilcoxon signed-rank | Years better |",
+         "|---|---|---|---|---|---|---|"]
+    names = {"v2_minus_settled": "V2 − settled", "v2_minus_echelon": "V2 − echelon"}
+    for label, title in (("test", "Test (main comparison)"), ("holdout", "Holdout (headline, D29)")):
+        for key, name in names.items():
+            d = stats[label][key]
+            t, w, b = d["t_test"], d["wilcoxon"], d["bootstrap_95"]
+            L.append(f"| {title} | {name} | {d['mean']:+,.1f} | [{b['low']:+,.1f}, {b['high']:+,.1f}] | "
+                     f"t = {t['t']:.2f}, df {t['df']}, p = {format_p(t['p_two_sided'])} | "
+                     f"W+ = {w['w_plus']:.0f} (n = {w['n_nonzero']}), z = {w['z']:.2f}, p = {format_p(w['p_two_sided'])} | "
+                     f"{d['years_better']} of {d['n_years']} |")
+    L += ["", "**Spread across the 5 V2 seeds** (each seed's 50-year mean reward and its mean difference against each baseline):", "",
+          "| Years | Per-seed mean reward | Std over seeds | Min – max | Per-seed difference vs settled | Per-seed difference vs echelon |",
+          "|---|---|---|---|---|---|"]
+    for label, title in (("test", "Test"), ("holdout", "Holdout")):
+        sp = stats[label]["seed_spread"]
+        L.append(f"| {title} | " + " / ".join(f"{x:,.0f}" for x in sp["per_seed_mean_reward"]) +
+                 f" | {sp['std']:,.0f} | {sp['min']:,.0f} – {sp['max']:,.0f} | "
+                 + " / ".join(f"{x:+,.0f}" for x in sp["per_seed_diff_vs_settled"]) + " | "
+                 + " / ".join(f"{x:+,.0f}" for x in sp["per_seed_diff_vs_echelon"]) + " |")
+    return "\n".join(L) + "\n"
+
+
 # ---------------------------------------------------------------- facts sheet
-def facts(test_res, hold_res, summary, first, dec, extra) -> list[tuple[str, str, str]]:
+def facts(test_res, hold_res, summary, first, dec, extra, stats=None) -> list[tuple[str, str, str]]:
     grid = load_json(GRID_BEST)["best"]
     n_grid = sum(1 for _ in open(ARCHIVE / "grid_search" / "20261115-052007_full.csv")) - 1
     ech_best = load_json(ARCHIVE / "echelon_exploration" / "20261128-222559_best.json")["best"]
@@ -355,6 +405,22 @@ def facts(test_res, hold_res, summary, first, dec, extra) -> list[tuple[str, str
         F.append((f"Test years: {POLICY_NAMES[name]} vs settled per year: revenue / holding cost / profit / lost A / lost B",
                   f"{d['revenue']:+,.0f} / {d['holding_cost']:+,.0f} / {d['profit']:+,.0f} / {d['lost_a']:+,.0f} / {d['lost_b']:+,.0f}",
                   "notes/data/test-years/*.csv; archive/echelon_test/echelon_test_years.csv"))
+    if stats:
+        srcs = {"test": "notes/data/test-years/*.csv; archive/echelon_test/echelon_test_years.csv",
+                "holdout": "archive/holdout/*_holdout_years.csv"}
+        for label, title in (("test", "Test years"), ("holdout", "Holdout years")):
+            for key, name in (("v2_minus_settled", "V2 − settled"), ("v2_minus_echelon", "V2 − echelon")):
+                d = stats[label][key]
+                t, w, b = d["t_test"], d["wilcoxon"], d["bootstrap_95"]
+                F.append((f"{title}: {name}: bootstrap 95% CI of the mean difference (supplementary)",
+                          f"[{b['low']:+,.1f}, {b['high']:+,.1f}]", srcs[label] + "; src/paired_stats.py"))
+                F.append((f"{title}: {name}: paired t-test / Wilcoxon signed-rank (supplementary)",
+                          f"t = {t['t']:.2f} (df {t['df']}), p = {format_p(t['p_two_sided'])}; "
+                          f"W+ = {w['w_plus']:.0f}, z = {w['z']:.2f}, p = {format_p(w['p_two_sided'])}",
+                          srcs[label] + "; src/paired_stats.py"))
+            sp = stats[label]["seed_spread"]
+            F.append((f"{title}: spread across the 5 V2 seeds: std, min – max of the per-seed mean reward",
+                      f"{sp['std']:,.0f}; {sp['min']:,.0f} – {sp['max']:,.0f}", srcs[label]))
     return F
 
 
@@ -389,6 +455,7 @@ def build(out: Path = OUT, fig_dir: Path = FIG_DIR) -> dict[str, Path]:
         "first": out / "tables" / "first_run_table.md",
         "csv": out / "tables" / "final_comparison.csv",
         "facts": out / "facts-sheet.md",
+        "stats": out / "statistics.md",
         "fig1": fig_dir / "fig1_centering_effect.png",
         "fig2": fig_dir / "fig2_tuning_round_curves.png",
         "fig3": fig_dir / "fig3_paired_differences.png",
@@ -400,7 +467,9 @@ def build(out: Path = OUT, fig_dir: Path = FIG_DIR) -> dict[str, Path]:
     files["first"].write_text(first_run_table(first))
     comparison_csv(test_res, hold_res, files["csv"])
     dec = decomposition(*test)
-    files["facts"].write_text(facts_sheet(facts(test_res, hold_res, summary, first, dec, extra)))
+    stats = statistics(test, hold)
+    files["stats"].write_text(statistics_markdown(stats))
+    files["facts"].write_text(facts_sheet(facts(test_res, hold_res, summary, first, dec, extra, stats)))
     curves = round_curves()
     base = summary["baseline_tuning"]["mean_total_reward"]
     fig_centering(curves, base, files["fig1"])
