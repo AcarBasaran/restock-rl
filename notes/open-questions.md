@@ -1,31 +1,31 @@
 # Open questions
 
 Logged during the overnight runs. Items still open are not decided; where code needed some behavior, it uses the suggested default, marked provisional.
-The table below shows what is still open and where each item is being answered.
+The table below shows where each item stands.
 
 Each item names the related decision ID, or "new" if it is not in CLAUDE.md yet
 (I propose adding those to Section 3).
 
-## Where each item is being answered (as of 2026-12-30)
+## Where each item stands (as of 2026-12-30, night 5)
 
-Only what is written in CLAUDE.md counts as decided. Votes on GitHub are input to that. No teammate has replied in any issue since 2026-11-30.
+Only what is written in CLAUDE.md counts as decided. No teammate replied in any issue after 2026-11-30, and Acar's message to the team said that no reply means the provisional choice stands. So on 2026-12-30 every remaining open item was recorded in CLAUDE.md with its suggested default, marked "DECIDED (provisional, decided by Acar; no team objection)".
 
-| Item | GitHub | Replies so far | Note |
+| Item | GitHub | Replies | Status |
 |---|---|---|---|
-| D13–D17 (DQN setup) | #3 | 1 of 3 (A, A, B, A, A) | D15 vote B (500k first) differs from the provisional 2M; data reply posted in #3: every V2 seed's best checkpoint came after 500k steps. |
-| D18–D20 (evaluation, scope reduction) | #4 | 1 of 3 (B, B, C) | D19 B (lost sales per store) is recorded in CLAUDE.md and the README (PR #14, merged 2026-12-30). #16 proposes closing D20's "which reduction" as not needed. |
-| D24, D25 (workflow) | #5 | 1 of 3 (A with names later, B) | The code is done, so #18 now asks who writes which part of the report. |
-| Decisions behind the final result: D16 tuning round (Q20), D18 selection and 5 seeds (Q21, Q26), D26 (Q1), D20 reduction | #16 | no replies | Made after #3–#5 were opened, so the team was never asked about them. A = keep. |
-| Q27 (how to report the gap) | #8 | no votes | The holdout question asked there is now Q29 in #17. |
-| Q28 (baseline strength) | #9 | no votes | Exploratory data on the tuning years is posted in #9. The code is merged as an exploration (PR #13, 2026-12-30); the settled baseline is unchanged. |
-| Q29 (fresh holdout years) | #17 | no votes | Raised in #8. |
-| Final report: parts and course requirements (D24) | #18 | no replies | Outline: `notes/report-outline.md`. Status audit: `notes/status-audit.md`. |
-| Q2, Q3, Q6, Q7, Q12, Q13, Q22 (implemented details) | #10 | no votes | Option A is always "keep what is implemented". |
-| D23 / Q17 (logging) | — | — | Acar decides directly. In practice the code logs CSV only (SB3 Monitor and `checkpoint_scores.csv`); TensorBoard is not used. |
-| Q10, Q16, Q25 (stale CLAUDE.md wording) | — | — | Acar approves; Q16 and Q25 touch Section 2. |
-| Q14, Q15, Q23 (cluster account, quota, shared slots) | — | — | Acar's infrastructure questions. Q15: `/home` is still over its hard quota (`notes/overnight-report-4.md`). |
-| Q24 ("clearly below") | — | — | Did not matter: tuned DQN is above the baseline. |
-| Results storage | — | — | Scratch was purged; report-critical files are now in `archive/` and the `results-v1` release (PR #20, 2026-12-30). |
+| D13–D17 (DQN setup) | #3 | 1 of 3 (A, A, B, A, A) | All DECIDED (provisional). D15 keeps 2M: the one B vote (500k first) was answered with data in #3 (every V2 seed's best checkpoint came after 500k) |
+| D18–D20 (evaluation, scope reduction) | #4 | 1 of 3 (B, B, C) | All DECIDED (provisional). D19 B is recorded; D20: no reduction (trigger not fired) |
+| D24, D25 (workflow) | #5 | 1 of 3 (A with names later, B) | D24 DECIDED (provisional): ownership never assigned, Acar implemented the code. D25 DECIDED |
+| Confirmations: D16 tuning round, D18 selection and 5 seeds, D26, D20 reduction | #16 | none | All keep A (no objection) |
+| Q27 → D27 (how to report the gap) | #8 | none | DECIDED (provisional): option B |
+| Q28 → D28 (baseline strength) | #9 | none | DECIDED (provisional): B + echelon as a second baseline |
+| Q29 → D29 (fresh holdout years) | #17 | none | DECIDED (provisional): option B; plan in `notes/q29-plan.md` |
+| Q2, Q3, Q6, Q7, Q12, Q13, Q22 → D30 | #10 | none | DECIDED (provisional): option A for all |
+| D23 / Q17 (logging) | — | — | DECIDED (provisional): CSV only (Q30) |
+| Final report: parts and course requirements | #18 | none | **Still open**: who writes what, deadlines, format |
+| Q10, Q16, Q25 (stale CLAUDE.md wording) | — | — | **Still open**: Q16 and Q25 touch Section 2, which needs Acar's approval |
+| Q14, Q15, Q23 (cluster account, quota, shared slots) | — | — | Acar's infrastructure questions; no effect on results |
+| Q24 ("clearly below") | — | — | Not needed: tuned DQN is above the baseline |
+| Results storage | — | — | `archive/` and the `results-v1` release (PR #20) |
 
 ## Q1 · new · How does one environment step map onto the day, and what happens on the first day?
 
@@ -56,7 +56,7 @@ first day's demand.
 
 ## Q2 · D19 · At what point in the day is "average stock" measured?
 
-**Asked in #10.**
+**Asked in #10. Status: DECIDED** as D30 (provisional, decided by Acar; no team objection): option A, keep what is implemented.
 
 - **Provisional (in `src/evaluate.py`):** the stock that is charged for
   holding: end of the decision day, after shipments left. In-transit units
@@ -68,7 +68,7 @@ first day's demand.
 
 ## Q3 · D19 · How are fill rates combined over several years?
 
-**Asked in #10.**
+**Asked in #10. Status: DECIDED** as D30 (provisional, decided by Acar; no team objection): option A, keep what is implemented.
 
 - **Provisional:** the summary pools all years (total sales ÷ total demand);
   per-year fill rates are also kept in each episode's results.
@@ -99,7 +99,7 @@ first day's demand.
 
 ## Q6 · new (D12 detail) · Which number does the grid search maximize?
 
-**Asked in #10.**
+**Asked in #10. Status: DECIDED** as D30 (provisional, decided by Acar; no team objection): option A, keep what is implemented.
 
 - **Provisional (in `src/baseline.py`):** the mean undiscounted 365-day
   reward over the tuning years (the main evaluation metric).
@@ -111,7 +111,7 @@ first day's demand.
 
 ## Q7 · new (D12 detail) · What are "20 simulated years per candidate"?
 
-**Asked in #10.**
+**Asked in #10. Status: DECIDED** as D30 (provisional, decided by Acar; no team objection): option A, keep what is implemented.
 
 - **Provisional:** 20 separate 365-day years, each starting from fresh random
   stock, on tuning seeds 100000–100019, the same 20 for every candidate.
@@ -166,7 +166,7 @@ first day's demand.
 
 ## Q12 · D18 detail · Which numbers are the 5 DQN training seeds?
 
-**Asked in #10.**
+**Asked in #10. Status: DECIDED** as D30 (provisional, decided by Acar; no team objection): option A, keep what is implemented.
 
 - D18 fixes 5 seeds but not their values. **Provisional (in the config):**
   200000–200004. SB3 uses the seed for the network, exploration and the
@@ -177,7 +177,7 @@ first day's demand.
 
 ## Q13 · D16 detail · Exact rule for the observation scaling constants
 
-**Asked in #10.**
+**Asked in #10. Status: DECIDED** as D30 (provisional, decided by Acar; no team objection): option A, keep what is implemented.
 
 - D16 says "chosen from the observed ranges in the baseline runs" but not
   how. **Provisional rule:** the maximum of each feature while the tuned
@@ -224,7 +224,9 @@ first day's demand.
   needs approval to change, so it was left alone.
 - **Suggested change:** "The number is decided; see D18."
 
-## Q17 · D23 · Logging (still open)
+## Q17 · D23 · Logging
+
+**Status: DECIDED** as D23 (provisional, decided by Acar; no team objection): CSV only, which is what was implemented (see Q30).
 
 - Nothing beyond what tonight's tasks needed: SB3's Monitor CSV per run
   (per-year training reward in true units, used for the learning curves),
@@ -249,6 +251,8 @@ first day's demand.
 **Team confirmation asked in #16.**
 
 **Status (night 3): decided (provisional) in D20.** One focused tuning round first; scope reduction if the best tuned DQN is still clearly below the baseline on the tuning years. Which reduction is still open.
+
+**Status (2026-12-30): which reduction is DECIDED** in D20 (provisional, decided by Acar; no team objection): none, because the trigger did not fire (#16 C5).
 
 - Result (see `notes/dqn-vs-baseline.md`): DQN scores 67,764 ± 21,110 per year
   over 5 seeds, against the baseline's 96,614 on the 50 test years. It is
@@ -307,7 +311,7 @@ first day's demand.
 
 ## Q22 · D16/D18 detail · Which 3 seeds per variant in tuning round 1?
 
-**Asked in #10.**
+**Asked in #10. Status: DECIDED** as D30 (provisional, decided by Acar; no team objection): option A, keep what is implemented.
 
 - I used the first three training seeds (200000, 200001, 200002) for every
   variant, so the variants are compared on the same seeds. V0 on these seeds
@@ -328,6 +332,8 @@ first day's demand.
   concurrent slots (e.g. `--array=0-2%2`)?
 
 ## Q24 · D20 detail · What counts as "clearly below the baseline"?
+
+**Status: not needed.** Tuned DQN is above the baseline, so the threshold never mattered; D20 now records that no reduction was used.
 
 - D20 says to move to the scope reduction if the best tuned DQN is "still
   clearly below" the baseline on the tuning years. No threshold is defined.
@@ -363,7 +369,7 @@ first day's demand.
 
 ## Q27 · D19 · How to report a small difference
 
-**Asked in #8.**
+**Asked in #8. Status: DECIDED** as D27 (provisional, decided by Acar; no team objection): option B.
 
 - The gap is small in relative terms (0.5%) but very consistent: paired
   per-year std 317, so the gap is about 11 standard errors.
@@ -375,7 +381,7 @@ first day's demand.
 
 ## Q28 · Section 2 / D8 · Is the order-up-to baseline strong enough for a 0.5% claim?
 
-**Asked in #9.**
+**Asked in #9. Status: DECIDED** as D28 (provisional, decided by Acar; no team objection): option B, plus the echelon policy as a second baseline (option C's extra reference), chosen by Acar.
 
 - DQN's gain comes from holding less stock at the depot and more on the
   store shelves. Under D8 the baseline's depot rule ignores store stock,
@@ -393,7 +399,7 @@ not matter this round. It is still undefined.
 
 ## Q29 · D18 · Fresh holdout years for the final comparison
 
-**Asked in #17** (raised by a teammate in #8).
+**Asked in #17** (raised by a teammate in #8). **Status: DECIDED** as D29 (provisional, decided by Acar; no team objection): option B, holdout seeds 950000–950049 as the headline. Plan: `notes/q29-plan.md`.
 
 - The 50 test years (900000–900049) were used to evaluate the first DQN run
   and then V2. Nothing was selected on them, but the first run's test result
@@ -403,3 +409,18 @@ not matter this round. It is still undefined.
   is seeds 950000–950049, which nothing has used so far.
 - **Question:** keep the current test years (A), make the fresh range the
   headline (B), or report it only as a check (C)?
+
+## Logged on 2026-12-30 (night 5)
+
+## Q30 · D23 · The listed logging default was never implemented
+
+- D23's default in CLAUDE.md was "TensorBoard + CSV". TensorBoard is installed (pinned in `requirements.txt`) but was never enabled, and all training is finished.
+- Recording "TensorBoard + CSV" as decided would describe runs that never happened, so D23 records CSV only.
+- **Suggested default:** keep CSV only. Optionally drop `tensorboard` from `requirements.txt` later; it is unused, and removing it would change the install, so it was left alone.
+
+## Q31 · D29 · Which comparison is the headline: holdout years or test years?
+
+- D29 (suggested default B) makes the fresh holdout years the headline and the 50 test years the second result. The night-5 instructions asked for the main table on the 50 test years.
+- Both tables are produced in `notes/report-material/`, in the same format.
+- **Suggested default:** follow D29: the holdout table is the headline, and the test-year table is the second result (and the one every earlier note quotes).
+

@@ -154,10 +154,18 @@ Note: the baseline involves no learning. Only its three target numbers (depot, S
   DECIDED (provisional, decided by Acar; team can object; was open question Q26): the selected tuning-round-1 variant (V2) gets 5 seeds, as this item requires. The 2 extra seeds (200003, 200004) are trained with exactly the same commit, config, 2M steps and checkpoint schedule. Each new seed's best checkpoint is picked on the tuning years by the same rule. Nothing else is selected, so this is not a second selection on the test years. Those 2 checkpoints are then evaluated once on the same 50 test years, and the comparison is reported as mean ± std over all 5 seeds.
 - **D19** · [team] · `DECIDED (provisional)` · Metric details.
   DECIDED (provisional; option B voted in #4 and implemented in PR #7; team can object): undiscounted 365-day reward; fill rate per store and overall; average stock per location; lost sales per store per year.
-- **D20** · [team] · `DECIDED (provisional)` for the trigger · `OPEN` for which reduction · Which scope reduction to use if needed, and when to trigger it.
+- **D20** · [team] · `DECIDED (provisional)` · Which scope reduction to use if needed, and when to trigger it.
   Options from the proposal: fewer actions, or distribution between stores only.
   DECIDED (provisional, decided by Acar; team can object): run one focused tuning round first (the fixed variants in D16). If the best tuned DQN is still clearly below the baseline on the tuning years, the next step is the scope reduction.
-  Still OPEN: which reduction. It will be decided after tuning round 1, not now.
+  DECIDED (provisional, decided by Acar; no team objection; #16 C5, suggested default A): no reduction. The trigger did not fire, because tuned DQN (V2) is above the baseline on the tuning years and on the test years, so the proposal's fallback was not used. The report says that the fallback was not triggered. (One vote in #4 picked "distribution between stores only" in case a reduction were needed.)
+- **D27** · [team] · `DECIDED (provisional)` · How the DQN-vs-baseline difference is reported (was open question Q27, #8).
+  DECIDED (provisional, decided by Acar; no team objection; suggested default B): mean ± std across the 5 training seeds, plus the paired per-year difference (same year, DQN averaged over seeds, minus the baseline: mean and std over years) and the number of years DQN is better. No formal significance test.
+- **D28** · [team] · `DECIDED (provisional)` · Is the order-up-to baseline strong enough for the claim (was open question Q28, #9).
+  DECIDED (provisional, decided by Acar; no team objection): the settled baseline (D8–D12) stays the main comparison, and the report discusses its limits: the depot ignores store stock, and the targets move in grid steps (option B, the suggested default). In addition, Acar chose to report one extra reference, as option C allows: the echelon order-up-to policy from #9 / PR #13. Its depot counts store stock and store pipelines, its targets are tuned by the same D12 grid search on the tuning years, and it is evaluated once on the test years. It is reported as a second baseline next to the settled one, never instead of it. The settled baseline itself is unchanged.
+- **D29** · [team] · `DECIDED (provisional)` · Fresh holdout years for the final comparison (was open question Q29, #17).
+  DECIDED (provisional, decided by Acar; no team objection; suggested default B): a fresh range of 50 holdout years, seeds 950000–950049, never used for training, tuning or testing, is evaluated exactly once, with nothing selected on it. It covers the settled baseline, the echelon baseline (D28) and V2's 5 selected checkpoints. The holdout result is the headline, and the 50 test years are reported as a second result. The exact plan is fixed in `notes/q29-plan.md` before the run; the command refuses a second run.
+- **D30** · [team] · `DECIDED (provisional)` · Implementation details (were open questions Q2, Q3, Q6, Q7, Q12, Q13, Q22, #10).
+  DECIDED (provisional, decided by Acar; no team objection; option A for all, i.e. keep what is implemented): average stock is measured at the end of the day after shipments leave, without units on the road (Q2). Fill rates are pooled over years (Q3). The grid search maximizes the mean undiscounted 365-day reward (Q6), over 20 separate years on the same tuning seeds for every candidate (Q7). The DQN training seeds are 200000–200004 (Q12). The observation scaling constants are each feature's maximum while the tuned baseline runs on the tuning years, rounded up to a multiple of 10: `[60, 30, 30, 40, 30, 30]`, with no clipping (Q13). Tuning round 1 used seeds 200000–200002 for every variant, and V2 then got 200003–200004 (Q22).
 
 ### Setup
 
@@ -166,13 +174,13 @@ Note: the baseline involves no learning. Only its three target numbers (depot, S
   DECIDED (provisional, decided by Acar; team can object): minimum Python 3.12 (was 3.10; open question Q11), so that every teammate can install the pinned NumPy and gets identical random draws.
 - **D22** · [Acar] · `DECIDED (provisional)` · Where training runs.
   DECIDED (provisional, decided by Acar; team can object): all training runs as SLURM jobs on VALAR, never on the login node. Light work (tests, short smoke runs under ~2 minutes, evaluation) may run on the login node.
-- **D23** · [Acar] · `OPEN` · Logging.
-  Default: TensorBoard + CSV.
+- **D23** · [Acar] · `DECIDED (provisional)` · Logging.
+  DECIDED (provisional, decided by Acar; no team objection): CSV logging only: SB3's Monitor CSV per run (per-year training reward in true units), `checkpoint_scores.csv` and `best_checkpoint.json` per run, `run.json` (seed, commit, versions, config, runtime), and the SLURM console logs. The listed default was TensorBoard + CSV, but TensorBoard was never enabled and all training is finished, so this records what was actually done (see `notes/open-questions.md`, Q30).
 
 ### Team workflow
 
-- **D24** · [team] · `OPEN` · Module ownership: who works on env, baseline, DQN.
-  Until decided, ask before editing any file outside the task you were given.
+- **D24** · [team] · `DECIDED (provisional)` · Module ownership: who works on env, baseline, DQN.
+  DECIDED (provisional, decided by Acar; no team objection): module ownership was never assigned (the one vote in #5 was "one owner per module, names later"). Acar implemented all the code, with Claude Code. Teammates reviewed through PR comments and issue votes; one teammate authored PR #14 and merged PRs #6, #7 and #12. Who writes which part of the report is asked in #18. Still ask before editing any file outside the task you were given.
 - **D25** · [team] · `DECIDED` (starting point) · Repository layout and engineering conventions in Sections 5–6 (folder structure, config file format, required tests).
   DECIDED as a starting point: use the layout and conventions in Sections 5–6 (`configs/`, `src/`, `tests/`, one config file for all numbers, environment tests first, a feature branch per task). Teammates can object.
 
