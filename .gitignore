@@ -221,3 +221,6 @@ __marimo__/
 
 # Experiment outputs (never committed)
 results/
+
+# Release assets downloaded for reproducibility checks (README)
+release-assets/
